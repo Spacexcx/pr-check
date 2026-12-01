@@ -359,7 +359,7 @@ def get_remote_default_branch(remote_name):
     return None
 
 
-def get_new_branch_base(local_sha, remote_name):
+def get_new_branch_base(local_sha, remote_name=None):
     """
     Find a sensible base for a newly-created remote branch.
 
@@ -369,33 +369,34 @@ def get_new_branch_base(local_sha, remote_name):
       3. first parent of local commit
     """
 
-    default_ref = get_remote_default_branch(remote_name)
+    if remote_name:
+        default_ref = get_remote_default_branch(remote_name)
 
-    if default_ref:
-        merge_base = run_git(
-            ["merge-base", local_sha, default_ref]
-        )
+        if default_ref:
+            merge_base = run_git(
+                ["merge-base", local_sha, default_ref]
+            )
 
-        if merge_base and merge_base.returncode == 0:
-            base = merge_base.stdout.strip()
+            if merge_base and merge_base.returncode == 0:
+                base = merge_base.stdout.strip()
 
-            if base:
-                return base
+                if base:
+                    return base
 
-    # Try common branches directly.
-    for branch in (
-        f"refs/remotes/{remote_name}/main",
-        f"refs/remotes/{remote_name}/master",
-    ):
-        merge_base = run_git(
-            ["merge-base", local_sha, branch]
-        )
+        # Try common branches directly.
+        for branch in (
+            f"refs/remotes/{remote_name}/main",
+            f"refs/remotes/{remote_name}/master",
+        ):
+            merge_base = run_git(
+                ["merge-base", local_sha, branch]
+            )
 
-        if merge_base and merge_base.returncode == 0:
-            base = merge_base.stdout.strip()
+            if merge_base and merge_base.returncode == 0:
+                base = merge_base.stdout.strip()
 
-            if base:
-                return base
+                if base:
+                    return base
 
     # Last resort: previous commit.
     parent = run_git(
@@ -408,6 +409,48 @@ def get_new_branch_base(local_sha, remote_name):
     return None
 
 
+def get_hook_commit_ranges(remote_name=None):
+    """Reads push refs from stdin. If stdin was consumed by a prior hook (e.g. Git LFS),
+    gracefully falls back to git rev-parse against upstream tracking branch."""
+    stdin_data = ""
+    if not sys.stdin.isatty():
+        try:
+            stdin_data = sys.stdin.read().strip()
+        except Exception:
+            pass
+
+    ranges = []
+    if stdin_data:
+        for line in stdin_data.splitlines():
+            parts = line.strip().split()
+            if len(parts) >= 4:
+                local_ref, local_sha, remote_ref, remote_sha = parts[:4]
+                # Branch deletion (local_sha is 0000...)
+                if local_sha == ZERO_SHA:
+                    continue
+                # New branch (remote_sha is 0000...)
+                if remote_sha == ZERO_SHA:
+                    base_sha = get_new_branch_base(local_sha, remote_name)
+                    if base_sha:
+                        ranges.append((f"{base_sha}..{local_sha}", local_sha))
+                    else:
+                        ranges.append((f"{local_sha}^!", local_sha))
+                else:
+                    ranges.append((f"{remote_sha}..{local_sha}", local_sha))
+        return ranges
+
+    # Fallback: stdin was empty (e.g. drained by Git LFS or another prior hook)
+    print(f"{YELLOW}[pr-check] No ref stream received via stdin. Checking upstream branch...{RESET}", file=sys.stderr)
+    upstream = run_git(["rev-parse", "--abbrev-ref", "@{upstream}"])
+    if upstream and upstream.returncode == 0 and upstream.stdout.strip():
+        upstream_branch = upstream.stdout.strip()
+        ranges.append((f"{upstream_branch}..HEAD", "HEAD"))
+        return ranges
+
+    print(f"{YELLOW}[pr-check] No refs via stdin and no upstream branch detected. Skipping pre-push check (push allowed).{RESET}", file=sys.stderr)
+    return []
+
+
 def get_git_diff(staged_only=False, hook_mode=False, remote_name=None):
     """
     Returns:
@@ -418,7 +461,7 @@ def get_git_diff(staged_only=False, hook_mode=False, remote_name=None):
 
         <local ref> <local sha> <remote ref> <remote sha>
 
-    through stdin.
+    through stdin (with fallback to upstream tracking branch if stdin was drained).
 
     Normal push:
         remote_sha..local_sha
@@ -445,50 +488,12 @@ def get_git_diff(staged_only=False, hook_mode=False, remote_name=None):
     source_shas = {}
 
     try:
-        # IMPORTANT:
-        # Read Git's hook stdin before running subprocesses.
-        stdin_input = sys.stdin.read().strip()
+        ranges = get_hook_commit_ranges(remote_name)
+        if not ranges:
+            return "", {}
 
-        if not stdin_input:
-            result = run_git(["diff", "HEAD~1..HEAD"])
-
-            if not result or result.returncode != 0:
-                return "", {}
-
-            return result.stdout, {}
-
-        for line in stdin_input.splitlines():
-            parts = line.strip().split()
-
-            if len(parts) < 4:
-                continue
-
-            local_ref, local_sha, remote_ref, remote_sha = parts[:4]
-
-            # Remote branch deletion.
-            if local_sha == ZERO_SHA:
-                continue
-
-            # Normal push.
-            if remote_sha != ZERO_SHA:
-                diff_range = f"{remote_sha}..{local_sha}"
-
-            # New remote branch.
-            else:
-                base = get_new_branch_base(
-                    local_sha,
-                    remote_name,
-                )
-
-                if base:
-                    diff_range = f"{base}..{local_sha}"
-                else:
-                    # Absolute last resort.
-                    diff_range = f"{local_sha}^..{local_sha}"
-
-            result = run_git(
-                ["diff", diff_range]
-            )
+        for diff_range, local_sha in ranges:
+            result = run_git(["diff", diff_range])
 
             if not result or result.returncode != 0:
                 continue
