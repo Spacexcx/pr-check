@@ -1,0 +1,362 @@
+{
+  "fetched_at": "2026-12-02T12:02:53.244508+00:00",
+  "queries": [
+    "language:python stars:500..15000 pushed:>=2026-11-25",
+    "language:cpp stars:500..15000 pushed:>=2026-11-25"
+  ],
+  "sort": "updated",
+  "per_language": 25,
+  "count": 50,
+  "repos": [
+    {
+      "full_name": "cluntop/tvbox",
+      "stars": 761,
+      "language": "Python",
+      "pushed_at": "2026-12-02T12:01:02Z",
+      "html_url": "https://github.com/cluntop/tvbox"
+    },
+    {
+      "full_name": "superdesigndev/treg",
+      "stars": 10065,
+      "language": "Python",
+      "pushed_at": "2026-12-02T12:00:54Z",
+      "html_url": "https://github.com/superdesigndev/treg"
+    },
+    {
+      "full_name": "mljar/mljar-supervised",
+      "stars": 3307,
+      "language": "Python",
+      "pushed_at": "2026-12-02T12:00:53Z",
+      "html_url": "https://github.com/mljar/mljar-supervised"
+    },
+    {
+      "full_name": "xerrors/Yuxi",
+      "stars": 7774,
+      "language": "Python",
+      "pushed_at": "2026-12-02T12:00:45Z",
+      "html_url": "https://github.com/xerrors/Yuxi"
+    },
+    {
+      "full_name": "ProjectLeonida/mandy",
+      "stars": 4851,
+      "language": "Python",
+      "pushed_at": "2026-12-02T11:59:10Z",
+      "html_url": "https://github.com/ProjectLeonida/mandy"
+    },
+    {
+      "full_name": "ItzMeShadow999/BadgeMaxxer",
+      "stars": 705,
+      "language": "Python",
+      "pushed_at": "2026-12-02T11:59:10Z",
+      "html_url": "https://github.com/ItzMeShadow999/BadgeMaxxer"
+    },
+    {
+      "full_name": "duriantaco/skylos",
+      "stars": 960,
+      "language": "Python",
+      "pushed_at": "2026-12-02T12:01:15Z",
+      "html_url": "https://github.com/duriantaco/skylos"
+    },
+    {
+      "full_name": "ROCm/aiter",
+      "stars": 631,
+      "language": "Python",
+      "pushed_at": "2026-12-02T12:02:07Z",
+      "html_url": "https://github.com/ROCm/aiter"
+    },
+    {
+      "full_name": "0xRadikal/Free-v2ray-Configs",
+      "stars": 968,
+      "language": "Python",
+      "pushed_at": "2026-12-02T11:57:42Z",
+      "html_url": "https://github.com/0xRadikal/Free-v2ray-Configs"
+    },
+    {
+      "full_name": "Haohao-end/openagent",
+      "stars": 756,
+      "language": "Python",
+      "pushed_at": "2026-12-02T11:56:55Z",
+      "html_url": "https://github.com/Haohao-end/openagent"
+    },
+    {
+      "full_name": "ansys/pymapdl",
+      "stars": 532,
+      "language": "Python",
+      "pushed_at": "2026-12-02T12:02:17Z",
+      "html_url": "https://github.com/ansys/pymapdl"
+    },
+    {
+      "full_name": "unfoldadmin/django-unfold",
+      "stars": 3781,
+      "language": "Python",
+      "pushed_at": "2026-12-02T11:57:46Z",
+      "html_url": "https://github.com/unfoldadmin/django-unfold"
+    },
+    {
+      "full_name": "ModelCloud/GPTQModel",
+      "stars": 1298,
+      "language": "Python",
+      "pushed_at": "2026-12-02T11:53:20Z",
+      "html_url": "https://github.com/ModelCloud/GPTQModel"
+    },
+    {
+      "full_name": "MervinPraison/PraisonAI",
+      "stars": 9837,
+      "language": "Python",
+      "pushed_at": "2026-12-02T11:51:38Z",
+      "html_url": "https://github.com/MervinPraison/PraisonAI"
+    },
+    {
+      "full_name": "reagento/dishka",
+      "stars": 1319,
+      "language": "Python",
+      "pushed_at": "2026-12-02T11:51:12Z",
+      "html_url": "https://github.com/reagento/dishka"
+    },
+    {
+      "full_name": "whitecircle/halo",
+      "stars": 2181,
+      "language": "Python",
+      "pushed_at": "2026-12-02T11:50:38Z",
+      "html_url": "https://github.com/whitecircle/halo"
+    },
+    {
+      "full_name": "UKGovernmentBEIS/inspect_ai",
+      "stars": 3402,
+      "language": "Python",
+      "pushed_at": "2026-12-02T11:53:35Z",
+      "html_url": "https://github.com/UKGovernmentBEIS/inspect_ai"
+    },
+    {
+      "full_name": "kirodotdev/KiroCrew",
+      "stars": 5187,
+      "language": "Python",
+      "pushed_at": "2026-12-02T12:02:25Z",
+      "html_url": "https://github.com/kirodotdev/KiroCrew"
+    },
+    {
+      "full_name": "Project-N-E-K-O/N.E.K.O",
+      "stars": 3307,
+      "language": "Python",
+      "pushed_at": "2026-12-02T11:55:15Z",
+      "html_url": "https://github.com/Project-N-E-K-O/N.E.K.O"
+    },
+    {
+      "full_name": "ffroliva/gflow-cli",
+      "stars": 1381,
+      "language": "Python",
+      "pushed_at": "2026-12-02T11:57:48Z",
+      "html_url": "https://github.com/ffroliva/gflow-cli"
+    },
+    {
+      "full_name": "gmh5225/awesome-game-security",
+      "stars": 3804,
+      "language": "Python",
+      "pushed_at": "2026-12-02T11:44:59Z",
+      "html_url": "https://github.com/gmh5225/awesome-game-security"
+    },
+    {
+      "full_name": "nix-community/NUR",
+      "stars": 2001,
+      "language": "Python",
+      "pushed_at": "2026-12-02T12:02:47Z",
+      "html_url": "https://github.com/nix-community/NUR"
+    },
+    {
+      "full_name": "Auriti-Labs/geo-optimizer-skill",
+      "stars": 1425,
+      "language": "Python",
+      "pushed_at": "2026-12-02T11:44:27Z",
+      "html_url": "https://github.com/Auriti-Labs/geo-optimizer-skill"
+    },
+    {
+      "full_name": "frappe/press",
+      "stars": 593,
+      "language": "Python",
+      "pushed_at": "2026-12-02T11:44:18Z",
+      "html_url": "https://github.com/frappe/press"
+    },
+    {
+      "full_name": "converge-ai-labs/agent-foundation",
+      "stars": 1875,
+      "language": "Python",
+      "pushed_at": "2026-12-02T11:48:30Z",
+      "html_url": "https://github.com/converge-ai-labs/agent-foundation"
+    },
+    {
+      "full_name": "MrNeRF/LichtFeld-Studio",
+      "stars": 4062,
+      "language": "C++",
+      "pushed_at": "2026-12-02T11:56:46Z",
+      "html_url": "https://github.com/MrNeRF/LichtFeld-Studio"
+    },
+    {
+      "full_name": "openvinotoolkit/openvino.genai",
+      "stars": 634,
+      "language": "C++",
+      "pushed_at": "2026-12-02T11:52:57Z",
+      "html_url": "https://github.com/openvinotoolkit/openvino.genai"
+    },
+    {
+      "full_name": "kvcache-ai/Mooncake",
+      "stars": 7182,
+      "language": "C++",
+      "pushed_at": "2026-12-02T11:51:18Z",
+      "html_url": "https://github.com/kvcache-ai/Mooncake"
+    },
+    {
+      "full_name": "zortos293/Lichii",
+      "stars": 10580,
+      "language": "C++",
+      "pushed_at": "2026-12-02T11:49:18Z",
+      "html_url": "https://github.com/zortos293/Lichii"
+    },
+    {
+      "full_name": "Bananymous/banan-os",
+      "stars": 694,
+      "language": "C++",
+      "pushed_at": "2026-12-02T11:48:14Z",
+      "html_url": "https://github.com/Bananymous/banan-os"
+    },
+    {
+      "full_name": "robertnisipeanu/idrive-apps",
+      "stars": 534,
+      "language": "C++",
+      "pushed_at": "2026-12-02T11:47:34Z",
+      "html_url": "https://github.com/robertnisipeanu/idrive-apps"
+    },
+    {
+      "full_name": "microsoft/CCF",
+      "stars": 882,
+      "language": "C++",
+      "pushed_at": "2026-12-02T11:53:21Z",
+      "html_url": "https://github.com/microsoft/CCF"
+    },
+    {
+      "full_name": "zheznanohana/nekodrop",
+      "stars": 802,
+      "language": "C++",
+      "pushed_at": "2026-12-02T11:47:29Z",
+      "html_url": "https://github.com/zheznanohana/nekodrop"
+    },
+    {
+      "full_name": "eden-emulator/mirror",
+      "stars": 551,
+      "language": "C++",
+      "pushed_at": "2026-12-02T11:46:14Z",
+      "html_url": "https://github.com/eden-emulator/mirror"
+    },
+    {
+      "full_name": "meta/mvfst",
+      "stars": 1675,
+      "language": "C++",
+      "pushed_at": "2026-12-02T11:42:45Z",
+      "html_url": "https://github.com/meta/mvfst"
+    },
+    {
+      "full_name": "google-ai-edge/LiteRT",
+      "stars": 3642,
+      "language": "C++",
+      "pushed_at": "2026-12-02T11:57:50Z",
+      "html_url": "https://github.com/google-ai-edge/LiteRT"
+    },
+    {
+      "full_name": "nihui/h3-ncnn-vulkan",
+      "stars": 1348,
+      "language": "C++",
+      "pushed_at": "2026-12-02T11:41:25Z",
+      "html_url": "https://github.com/nihui/h3-ncnn-vulkan"
+    },
+    {
+      "full_name": "redhat-et/ripwire",
+      "stars": 2591,
+      "language": "C++",
+      "pushed_at": "2026-12-02T11:41:12Z",
+      "html_url": "https://github.com/redhat-et/ripwire"
+    },
+    {
+      "full_name": "FirebirdSQL/firebird",
+      "stars": 1487,
+      "language": "C++",
+      "pushed_at": "2026-12-02T11:40:56Z",
+      "html_url": "https://github.com/FirebirdSQL/firebird"
+    },
+    {
+      "full_name": "kunkundi/crossdesk",
+      "stars": 10796,
+      "language": "C++",
+      "pushed_at": "2026-12-02T11:40:15Z",
+      "html_url": "https://github.com/kunkundi/crossdesk"
+    },
+    {
+      "full_name": "BlitterStudio/amiberry",
+      "stars": 1000,
+      "language": "C++",
+      "pushed_at": "2026-12-02T11:39:19Z",
+      "html_url": "https://github.com/BlitterStudio/amiberry"
+    },
+    {
+      "full_name": "brave/brave-core",
+      "stars": 3831,
+      "language": "C++",
+      "pushed_at": "2026-12-02T12:00:35Z",
+      "html_url": "https://github.com/brave/brave-core"
+    },
+    {
+      "full_name": "KDE/kwin",
+      "stars": 721,
+      "language": "C++",
+      "pushed_at": "2026-12-02T11:38:32Z",
+      "html_url": "https://github.com/KDE/kwin"
+    },
+    {
+      "full_name": "KDE/kate",
+      "stars": 1176,
+      "language": "C++",
+      "pushed_at": "2026-12-02T11:39:43Z",
+      "html_url": "https://github.com/KDE/kate"
+    },
+    {
+      "full_name": "MariaDB/server",
+      "stars": 8691,
+      "language": "C++",
+      "pushed_at": "2026-12-02T12:01:50Z",
+      "html_url": "https://github.com/MariaDB/server"
+    },
+    {
+      "full_name": "google/highway",
+      "stars": 6005,
+      "language": "C++",
+      "pushed_at": "2026-12-02T11:44:37Z",
+      "html_url": "https://github.com/google/highway"
+    },
+    {
+      "full_name": "falcosecurity/falco",
+      "stars": 9638,
+      "language": "C++",
+      "pushed_at": "2026-12-02T11:34:07Z",
+      "html_url": "https://github.com/falcosecurity/falco"
+    },
+    {
+      "full_name": "wynter-yaxley/atrium-desktop",
+      "stars": 1163,
+      "language": "C++",
+      "pushed_at": "2026-12-02T11:32:15Z",
+      "html_url": "https://github.com/wynter-yaxley/atrium-desktop"
+    },
+    {
+      "full_name": "saulob/dragons-crown-pro-pc",
+      "stars": 607,
+      "language": "C++",
+      "pushed_at": "2026-12-02T11:32:01Z",
+      "html_url": "https://github.com/saulob/dragons-crown-pro-pc"
+    },
+    {
+      "full_name": "intrinsic-ai/intrinsic-core",
+      "stars": 824,
+      "language": "C++",
+      "pushed_at": "2026-12-02T11:52:34Z",
+      "html_url": "https://github.com/intrinsic-ai/intrinsic-core"
+    }
+  ]
+}
