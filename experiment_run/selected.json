@@ -1,0 +1,848 @@
+{
+  "python_sys_version": "3.11.5 (tags/v3.11.5:cce6ba9, Aug 24 2023, 14:38:34) [MSC v.1936 64 bit (AMD64)]",
+  "seed": 417,
+  "n_requested": 30,
+  "per_repo_cap": 2,
+  "n_selected": 30,
+  "selected": [
+    {
+      "url": "https://github.com/kirodotdev/KiroCrew/pull/46453",
+      "api_url": "https://api.github.com/repos/kirodotdev/KiroCrew/pulls/46453",
+      "repo": "kirodotdev/KiroCrew",
+      "number": 46453,
+      "state": "closed",
+      "created_at": "2026-12-03T05:17:19Z",
+      "head_sha": "ba7873df8c294bff0e3848f43532394ff47c0b7f",
+      "non_ignored_files": 3,
+      "non_ignored_diff_lines": 96,
+      "files": [
+        "conftest.py",
+        "test/conftest_floor_seams.py",
+        "test/test_own_host_names_floor.py"
+      ]
+    },
+    {
+      "url": "https://github.com/kunkundi/crossdesk/pull/721",
+      "api_url": "https://api.github.com/repos/kunkundi/crossdesk/pulls/721",
+      "repo": "kunkundi/crossdesk",
+      "number": 721,
+      "state": "closed",
+      "created_at": "2026-12-05T10:27:23Z",
+      "head_sha": "40ff3724740864446a2796ca82cde913e02efb0a",
+      "non_ignored_files": 2,
+      "non_ignored_diff_lines": 80,
+      "files": [
+        ".github/scripts/test_update_version_manifest.py",
+        ".github/scripts/update_version_manifest.py"
+      ]
+    },
+    {
+      "url": "https://github.com/kirodotdev/KiroCrew/pull/46501",
+      "api_url": "https://api.github.com/repos/kirodotdev/KiroCrew/pulls/46501",
+      "repo": "kirodotdev/KiroCrew",
+      "number": 46501,
+      "state": "open",
+      "created_at": "2026-12-03T07:31:51Z",
+      "head_sha": "0a60b3265292be61d438d163596ced9cd7e905b3",
+      "non_ignored_files": 3,
+      "non_ignored_diff_lines": 175,
+      "files": [
+        "src/kiro_crew/knowledge/folder_watcher.py",
+        "test/test_knowledge_asciidoc_include.py",
+        "test/test_knowledge_folder_scan_resolver_stall.py"
+      ]
+    },
+    {
+      "url": "https://github.com/ROCm/aiter/pull/9101",
+      "api_url": "https://api.github.com/repos/ROCm/aiter/pulls/9101",
+      "repo": "ROCm/aiter",
+      "number": 9101,
+      "state": "open",
+      "created_at": "2026-12-02T19:46:53Z",
+      "head_sha": "d6dafa73bbaff99e20ab9018f7f22bb00439569b",
+      "non_ignored_files": 2,
+      "non_ignored_diff_lines": 53,
+      "files": [
+        "aiter/mla.py",
+        "op_tests/test_mla.py"
+      ]
+    },
+    {
+      "url": "https://github.com/ModelCloud/GPTQModel/pull/6762",
+      "api_url": "https://api.github.com/repos/ModelCloud/GPTQModel/pulls/6762",
+      "repo": "ModelCloud/GPTQModel",
+      "number": 6762,
+      "state": "closed",
+      "created_at": "2026-12-03T08:08:25Z",
+      "head_sha": "eeea6c921195e87737b3dd469f6b5dfe710d9117",
+      "non_ignored_files": 4,
+      "non_ignored_diff_lines": 103,
+      "files": [
+        "gptqmodel/quantization/awq/search.py",
+        "tests/test_awq_scale_search_pure.py",
+        "tests/test_awq_weight_mean.py",
+        "tests/test_sinq.py"
+      ]
+    },
+    {
+      "url": "https://github.com/ROCm/aiter/pull/9297",
+      "api_url": "https://api.github.com/repos/ROCm/aiter/pulls/9297",
+      "repo": "ROCm/aiter",
+      "number": 9297,
+      "state": "open",
+      "created_at": "2026-12-05T06:30:47Z",
+      "head_sha": "76b61f44765e750c31a128f385e51168fb1ee099",
+      "non_ignored_files": 1,
+      "non_ignored_diff_lines": 8,
+      "files": [
+        "aiter/ops/triton/attention/qsa.py"
+      ]
+    },
+    {
+      "url": "https://github.com/MervinPraison/PraisonAI/pull/7067",
+      "api_url": "https://api.github.com/repos/MervinPraison/PraisonAI/pulls/7067",
+      "repo": "MervinPraison/PraisonAI",
+      "number": 7067,
+      "state": "open",
+      "created_at": "2026-12-04T20:21:12Z",
+      "head_sha": "cf7767bb47578e1b08757d230bf88d9e9b04b908",
+      "non_ignored_files": 1,
+      "non_ignored_diff_lines": 1,
+      "files": [
+        "src/praisonai-mcp/praisonai_mcp/connect/connectors_catalog.py"
+      ]
+    },
+    {
+      "url": "https://github.com/ModelCloud/GPTQModel/pull/6736",
+      "api_url": "https://api.github.com/repos/ModelCloud/GPTQModel/pulls/6736",
+      "repo": "ModelCloud/GPTQModel",
+      "number": 6736,
+      "state": "closed",
+      "created_at": "2026-12-02T20:52:42Z",
+      "head_sha": "01da81ba43180d98c3caed073af33f5c80ec2685",
+      "non_ignored_files": 2,
+      "non_ignored_diff_lines": 58,
+      "files": [
+        "gptqmodel/nn_modules/qlinear/mlx_fitq.py",
+        "tests/test_mlx_fitq.py"
+      ]
+    },
+    {
+      "url": "https://github.com/zortos293/Lichii/pull/2897",
+      "api_url": "https://api.github.com/repos/zortos293/Lichii/pulls/2897",
+      "repo": "zortos293/Lichii",
+      "number": 2897,
+      "state": "closed",
+      "created_at": "2026-12-03T02:01:10Z",
+      "head_sha": "e6fffc9da299b22d5667dffa2a248f38fe0c854f",
+      "non_ignored_files": 5,
+      "non_ignored_diff_lines": 118,
+      "files": [
+        "src/core/CMakeLists.txt",
+        "src/core/debugger/nx2_bug_bundle.cpp",
+        "src/core/debugger/nx2_bug_bundle_order.h",
+        "src/tests/CMakeLists.txt",
+        "src/tests/core/nx2_bug_bundle_order.cpp"
+      ]
+    },
+    {
+      "url": "https://github.com/xerrors/Yuxi/pull/1229",
+      "api_url": "https://api.github.com/repos/xerrors/Yuxi/pulls/1229",
+      "repo": "xerrors/Yuxi",
+      "number": 1229,
+      "state": "closed",
+      "created_at": "2026-12-03T14:01:35Z",
+      "head_sha": "a880c641c5542475e668f5d56ffeabf4dcddda2f",
+      "non_ignored_files": 4,
+      "non_ignored_diff_lines": 70,
+      "files": [
+        "backend/test/e2e/test_knowledge_mcp_agent.py",
+        "backend/test/integration/api/test_session_mention_resources.py",
+        "backend/yuxi/modules/agents/runtime/context.py",
+        "backend/yuxi/modules/extensions/plugins/registry.py"
+      ]
+    },
+    {
+      "url": "https://github.com/kunkundi/crossdesk/pull/722",
+      "api_url": "https://api.github.com/repos/kunkundi/crossdesk/pulls/722",
+      "repo": "kunkundi/crossdesk",
+      "number": 722,
+      "state": "closed",
+      "created_at": "2026-12-05T11:31:11Z",
+      "head_sha": "aff0876ba5bcede603f1acf264fd24d68a614dc6",
+      "non_ignored_files": 1,
+      "non_ignored_diff_lines": 9,
+      "files": [
+        "apps/desktop/src/platform/macos/input/keyboard/keyboard_capturer.cpp"
+      ]
+    },
+    {
+      "url": "https://github.com/frappe/press/pull/8419",
+      "api_url": "https://api.github.com/repos/frappe/press/pulls/8419",
+      "repo": "frappe/press",
+      "number": 8419,
+      "state": "open",
+      "created_at": "2026-12-04T11:50:01Z",
+      "head_sha": "9036eb04c6e9502c023bf981bf0b6fba4973e88e",
+      "non_ignored_files": 2,
+      "non_ignored_diff_lines": 27,
+      "files": [
+        "press/press/doctype/bench/bench.py",
+        "press/press/doctype/bench/test_bench.py"
+      ]
+    },
+    {
+      "url": "https://github.com/kvcache-ai/Mooncake/pull/6091",
+      "api_url": "https://api.github.com/repos/kvcache-ai/Mooncake/pulls/6091",
+      "repo": "kvcache-ai/Mooncake",
+      "number": 6091,
+      "state": "closed",
+      "created_at": "2026-12-04T06:48:44Z",
+      "head_sha": "4c2a75d1ac6344b79d0e02df8240e90d5c5a5c96",
+      "non_ignored_files": 5,
+      "non_ignored_diff_lines": 146,
+      "files": [
+        ".github/workflows/ci-macos.yml",
+        ".github/workflows/ci-retrigger.yml",
+        ".github/workflows/ci.yml",
+        "mooncake-reshard/tests/model_weight_te/test_stream_chunks.py",
+        "scripts/ci/tests/test_code_format_base.py"
+      ]
+    },
+    {
+      "url": "https://github.com/frappe/press/pull/8400",
+      "api_url": "https://api.github.com/repos/frappe/press/pulls/8400",
+      "repo": "frappe/press",
+      "number": 8400,
+      "state": "closed",
+      "created_at": "2026-12-03T13:24:37Z",
+      "head_sha": "7c45a7496a115ff63d7ccd5cafcd1533940834d3",
+      "non_ignored_files": 3,
+      "non_ignored_diff_lines": 57,
+      "files": [
+        "press/press/doctype/team_change/pending_request.py",
+        "press/press/doctype/team_change/team_change.py",
+        "press/press/doctype/team_change/test_team_change.py"
+      ]
+    },
+    {
+      "url": "https://github.com/UKGovernmentBEIS/inspect_ai/pull/6964",
+      "api_url": "https://api.github.com/repos/UKGovernmentBEIS/inspect_ai/pulls/6964",
+      "repo": "UKGovernmentBEIS/inspect_ai",
+      "number": 6964,
+      "state": "open",
+      "created_at": "2026-12-04T06:00:59Z",
+      "head_sha": "8af6876ea0fc4f295cc8e30cea8c0ab87ccb0708",
+      "non_ignored_files": 2,
+      "non_ignored_diff_lines": 94,
+      "files": [
+        "src/inspect_ai/agent/_bridge/google_api_impl.py",
+        "tests/agent/test_bridge_google_messages.py"
+      ]
+    },
+    {
+      "url": "https://github.com/UKGovernmentBEIS/inspect_ai/pull/6977",
+      "api_url": "https://api.github.com/repos/UKGovernmentBEIS/inspect_ai/pulls/6977",
+      "repo": "UKGovernmentBEIS/inspect_ai",
+      "number": 6977,
+      "state": "closed",
+      "created_at": "2026-12-04T16:04:24Z",
+      "head_sha": "b50ef3255f168a2dbed385213c3065ebd59ffb14",
+      "non_ignored_files": 2,
+      "non_ignored_diff_lines": 88,
+      "files": [
+        "src/inspect_ai/model/_providers/anthropic.py",
+        "tests/model/providers/test_anthropic_fallback.py"
+      ]
+    },
+    {
+      "url": "https://github.com/superdesigndev/treg/pull/2304",
+      "api_url": "https://api.github.com/repos/superdesigndev/treg/pulls/2304",
+      "repo": "superdesigndev/treg",
+      "number": 2304,
+      "state": "open",
+      "created_at": "2026-12-04T12:21:12Z",
+      "head_sha": "87c9f564707a1212db954129683fb2cd18831499",
+      "non_ignored_files": 6,
+      "non_ignored_diff_lines": 389,
+      "files": [
+        "src/treg/catalog/capabilities.yaml",
+        "src/treg/catalog/fx.yaml",
+        "src/treg/catalog/orshot.yaml",
+        "src/treg/oauth_providers.py",
+        "src/treg/web/logos/orshot.svg",
+        "src/treg/web/logos/platforms/orshot.svg"
+      ]
+    },
+    {
+      "url": "https://github.com/zortos293/Lichii/pull/2931",
+      "api_url": "https://api.github.com/repos/zortos293/Lichii/pulls/2931",
+      "repo": "zortos293/Lichii",
+      "number": 2931,
+      "state": "closed",
+      "created_at": "2026-12-04T02:17:20Z",
+      "head_sha": "47624a07166875d341ba65dd3be5930c73eef973",
+      "non_ignored_files": 1,
+      "non_ignored_diff_lines": 6,
+      "files": [
+        "src/hid_core/resources/npad/npad.cpp"
+      ]
+    },
+    {
+      "url": "https://github.com/whitecircle/halo/pull/341",
+      "api_url": "https://api.github.com/repos/whitecircle/halo/pulls/341",
+      "repo": "whitecircle/halo",
+      "number": 341,
+      "state": "closed",
+      "created_at": "2026-12-03T06:58:47Z",
+      "head_sha": "64ad59fb6fdf55af0a9b26838d72379d80a89d68",
+      "non_ignored_files": 4,
+      "non_ignored_diff_lines": 119,
+      "files": [
+        "halo/configs/parallelism_arguments.py",
+        "halo/entrypoints/script.py",
+        "tests/cpu/benchmarks/test_reference_configs.py",
+        "tests/cpu/config/test_init_from_scratch_adapters.py"
+      ]
+    },
+    {
+      "url": "https://github.com/google-ai-edge/LiteRT/pull/12760",
+      "api_url": "https://api.github.com/repos/google-ai-edge/LiteRT/pulls/12760",
+      "repo": "google-ai-edge/LiteRT",
+      "number": 12760,
+      "state": "open",
+      "created_at": "2026-12-04T16:50:14Z",
+      "head_sha": "2761e1f7596f96ff28596a1c40d0f56bf5e045a1",
+      "non_ignored_files": 3,
+      "non_ignored_diff_lines": 76,
+      "files": [
+        "tflite/kernels/internal/optimized/optimized_ops.h",
+        "tflite/kernels/internal/reference/pooling.h",
+        "tflite/kernels/pooling_test.cc"
+      ]
+    },
+    {
+      "url": "https://github.com/whitecircle/halo/pull/362",
+      "api_url": "https://api.github.com/repos/whitecircle/halo/pulls/362",
+      "repo": "whitecircle/halo",
+      "number": 362,
+      "state": "closed",
+      "created_at": "2026-12-03T21:08:04Z",
+      "head_sha": "dab13884945918414b6deb4258aed7261ab4f5fe",
+      "non_ignored_files": 2,
+      "non_ignored_diff_lines": 230,
+      "files": [
+        "tests/common/gloo.py",
+        "tests/cpu/conventions/test_gloo_harness.py"
+      ]
+    },
+    {
+      "url": "https://github.com/brave/brave-core/pull/42306",
+      "api_url": "https://api.github.com/repos/brave/brave-core/pulls/42306",
+      "repo": "brave/brave-core",
+      "number": 42306,
+      "state": "closed",
+      "created_at": "2026-12-02T21:49:12Z",
+      "head_sha": "94c3c63e19ed78fcd9239e3a861e989b569c09d6",
+      "non_ignored_files": 4,
+      "non_ignored_diff_lines": 165,
+      "files": [
+        "browser/ui/android/extensions/BUILD.gn",
+        "browser/ui/android/extensions/brave_extension_popup_bounds.cc",
+        "browser/ui/android/extensions/java/src/org/chromium/brave/browser/extensions/BraveExtensionPopupBounds.java",
+        "browser/ui/android/extensions/java/src/org/chromium/brave/browser/extensions/BraveExtensionPopupSheet.java"
+      ]
+    },
+    {
+      "url": "https://github.com/Project-N-E-K-O/N.E.K.O/pull/4408",
+      "api_url": "https://api.github.com/repos/Project-N-E-K-O/N.E.K.O/pulls/4408",
+      "repo": "Project-N-E-K-O/N.E.K.O",
+      "number": 4408,
+      "state": "closed",
+      "created_at": "2026-12-03T06:54:59Z",
+      "head_sha": "f82b4960ff8ffe17c7cedeb863213ba6895e4441",
+      "non_ignored_files": 3,
+      "non_ignored_diff_lines": 224,
+      "files": [
+        "tests/unit/conftest.py",
+        "tests/unit/test_character_config_mutation_lock_isolation.py",
+        "utils/character_memory.py"
+      ]
+    },
+    {
+      "url": "https://github.com/MrNeRF/LichtFeld-Studio/pull/4361",
+      "api_url": "https://api.github.com/repos/MrNeRF/LichtFeld-Studio/pulls/4361",
+      "repo": "MrNeRF/LichtFeld-Studio",
+      "number": 4361,
+      "state": "closed",
+      "created_at": "2026-12-03T16:59:13Z",
+      "head_sha": "afcf1651d867f81a5b3fb002d8f9c5902a9a6146",
+      "non_ignored_files": 5,
+      "non_ignored_diff_lines": 55,
+      "files": [
+        "src/python/lfs_plugins/image_preview_panel.py",
+        "src/visualizer/gui/rmlui/resources/image_preview.rcss",
+        "src/visualizer/gui/rmlui/resources/image_preview.rml",
+        "src/visualizer/gui/rmlui/resources/image_preview.theme.rcss",
+        "tests/python/test_preview_workflow.py"
+      ]
+    },
+    {
+      "url": "https://github.com/falcosecurity/falco/pull/4094",
+      "api_url": "https://api.github.com/repos/falcosecurity/falco/pulls/4094",
+      "repo": "falcosecurity/falco",
+      "number": 4094,
+      "state": "open",
+      "created_at": "2026-12-03T05:58:48Z",
+      "head_sha": "dbc4ffbace52c89238184fdf7d25d6dc8eb4e7bb",
+      "non_ignored_files": 4,
+      "non_ignored_diff_lines": 117,
+      "files": [
+        "unit_tests/CMakeLists.txt",
+        "unit_tests/falco/test_stats_writer_ticker.cpp",
+        "userspace/falco/stats_writer.cpp",
+        "userspace/falco/stats_writer.h"
+      ]
+    },
+    {
+      "url": "https://github.com/superdesigndev/treg/pull/2259",
+      "api_url": "https://api.github.com/repos/superdesigndev/treg/pulls/2259",
+      "repo": "superdesigndev/treg",
+      "number": 2259,
+      "state": "closed",
+      "created_at": "2026-12-03T12:30:15Z",
+      "head_sha": "f2f4b40a99cde7955ccb6b9e9f22275f97070429",
+      "non_ignored_files": 3,
+      "non_ignored_diff_lines": 133,
+      "files": [
+        "src/treg/application/suppression.py",
+        "src/treg/routers/suppression.py",
+        "tests/test_suppression_staff.py"
+      ]
+    },
+    {
+      "url": "https://github.com/google-ai-edge/LiteRT/pull/12785",
+      "api_url": "https://api.github.com/repos/google-ai-edge/LiteRT/pulls/12785",
+      "repo": "google-ai-edge/LiteRT",
+      "number": 12785,
+      "state": "open",
+      "created_at": "2026-12-05T08:51:28Z",
+      "head_sha": "9e74776c72b1251f513918bbc5b668c502da1417",
+      "non_ignored_files": 1,
+      "non_ignored_diff_lines": 6,
+      "files": [
+        "tflite/tools/delegates/external_delegate_provider.cc"
+      ]
+    },
+    {
+      "url": "https://github.com/MrNeRF/LichtFeld-Studio/pull/4367",
+      "api_url": "https://api.github.com/repos/MrNeRF/LichtFeld-Studio/pulls/4367",
+      "repo": "MrNeRF/LichtFeld-Studio",
+      "number": 4367,
+      "state": "closed",
+      "created_at": "2026-12-04T09:04:21Z",
+      "head_sha": "1887c7d2e08ccaac42a48bd994e35a4eb5c0b061",
+      "non_ignored_files": 4,
+      "non_ignored_diff_lines": 24,
+      "files": [
+        "src/visualizer/gui/rmlui/resources/viewport_overlay.rcss",
+        "src/visualizer/gui/rmlui/resources/viewport_overlay.theme.rcss",
+        "tests/test_menu_bar_title.cpp",
+        "tests/test_temporal_splat_payload.cpp"
+      ]
+    },
+    {
+      "url": "https://github.com/kvcache-ai/Mooncake/pull/6054",
+      "api_url": "https://api.github.com/repos/kvcache-ai/Mooncake/pulls/6054",
+      "repo": "kvcache-ai/Mooncake",
+      "number": 6054,
+      "state": "open",
+      "created_at": "2026-12-03T01:13:24Z",
+      "head_sha": "78912c3d16627fb5cfa4da564d72d56fcc12e866",
+      "non_ignored_files": 3,
+      "non_ignored_diff_lines": 81,
+      "files": [
+        "mooncake-transfer-engine/include/transfer_engine_impl.h",
+        "mooncake-transfer-engine/src/transfer_engine_impl.cpp",
+        "mooncake-transfer-engine/tests/transport_uint_test.cpp"
+      ]
+    },
+    {
+      "url": "https://github.com/microsoft/CCF/pull/8936",
+      "api_url": "https://api.github.com/repos/microsoft/CCF/pulls/8936",
+      "repo": "microsoft/CCF",
+      "number": 8936,
+      "state": "closed",
+      "created_at": "2026-12-03T15:13:13Z",
+      "head_sha": "23cd9417635e03c02fb886b3979f6ea3355a042c",
+      "non_ignored_files": 2,
+      "non_ignored_diff_lines": 212,
+      "files": [
+        "src/node/rpc/frontend.h",
+        "src/node/rpc/test/frontend_test.cpp"
+      ]
+    }
+  ],
+  "cap_skipped": [
+    {
+      "url": "https://github.com/kirodotdev/KiroCrew/pull/47456",
+      "repo": "kirodotdev/KiroCrew",
+      "reason": "per_repo_cap"
+    },
+    {
+      "url": "https://github.com/kirodotdev/KiroCrew/pull/46355",
+      "repo": "kirodotdev/KiroCrew",
+      "reason": "per_repo_cap"
+    },
+    {
+      "url": "https://github.com/kirodotdev/KiroCrew/pull/46877",
+      "repo": "kirodotdev/KiroCrew",
+      "reason": "per_repo_cap"
+    },
+    {
+      "url": "https://github.com/kirodotdev/KiroCrew/pull/47448",
+      "repo": "kirodotdev/KiroCrew",
+      "reason": "per_repo_cap"
+    },
+    {
+      "url": "https://github.com/kirodotdev/KiroCrew/pull/46458",
+      "repo": "kirodotdev/KiroCrew",
+      "reason": "per_repo_cap"
+    },
+    {
+      "url": "https://github.com/ModelCloud/GPTQModel/pull/6804",
+      "repo": "ModelCloud/GPTQModel",
+      "reason": "per_repo_cap"
+    },
+    {
+      "url": "https://github.com/kirodotdev/KiroCrew/pull/46698",
+      "repo": "kirodotdev/KiroCrew",
+      "reason": "per_repo_cap"
+    },
+    {
+      "url": "https://github.com/kirodotdev/KiroCrew/pull/46257",
+      "repo": "kirodotdev/KiroCrew",
+      "reason": "per_repo_cap"
+    },
+    {
+      "url": "https://github.com/kirodotdev/KiroCrew/pull/46345",
+      "repo": "kirodotdev/KiroCrew",
+      "reason": "per_repo_cap"
+    },
+    {
+      "url": "https://github.com/kirodotdev/KiroCrew/pull/46590",
+      "repo": "kirodotdev/KiroCrew",
+      "reason": "per_repo_cap"
+    },
+    {
+      "url": "https://github.com/kirodotdev/KiroCrew/pull/47206",
+      "repo": "kirodotdev/KiroCrew",
+      "reason": "per_repo_cap"
+    },
+    {
+      "url": "https://github.com/ROCm/aiter/pull/9104",
+      "repo": "ROCm/aiter",
+      "reason": "per_repo_cap"
+    },
+    {
+      "url": "https://github.com/kirodotdev/KiroCrew/pull/46381",
+      "repo": "kirodotdev/KiroCrew",
+      "reason": "per_repo_cap"
+    },
+    {
+      "url": "https://github.com/ROCm/aiter/pull/9102",
+      "repo": "ROCm/aiter",
+      "reason": "per_repo_cap"
+    },
+    {
+      "url": "https://github.com/kirodotdev/KiroCrew/pull/46454",
+      "repo": "kirodotdev/KiroCrew",
+      "reason": "per_repo_cap"
+    },
+    {
+      "url": "https://github.com/kirodotdev/KiroCrew/pull/46942",
+      "repo": "kirodotdev/KiroCrew",
+      "reason": "per_repo_cap"
+    },
+    {
+      "url": "https://github.com/kirodotdev/KiroCrew/pull/47201",
+      "repo": "kirodotdev/KiroCrew",
+      "reason": "per_repo_cap"
+    },
+    {
+      "url": "https://github.com/kirodotdev/KiroCrew/pull/47860",
+      "repo": "kirodotdev/KiroCrew",
+      "reason": "per_repo_cap"
+    },
+    {
+      "url": "https://github.com/kirodotdev/KiroCrew/pull/47609",
+      "repo": "kirodotdev/KiroCrew",
+      "reason": "per_repo_cap"
+    },
+    {
+      "url": "https://github.com/kirodotdev/KiroCrew/pull/46539",
+      "repo": "kirodotdev/KiroCrew",
+      "reason": "per_repo_cap"
+    },
+    {
+      "url": "https://github.com/kirodotdev/KiroCrew/pull/46880",
+      "repo": "kirodotdev/KiroCrew",
+      "reason": "per_repo_cap"
+    },
+    {
+      "url": "https://github.com/kirodotdev/KiroCrew/pull/47462",
+      "repo": "kirodotdev/KiroCrew",
+      "reason": "per_repo_cap"
+    },
+    {
+      "url": "https://github.com/kirodotdev/KiroCrew/pull/47062",
+      "repo": "kirodotdev/KiroCrew",
+      "reason": "per_repo_cap"
+    },
+    {
+      "url": "https://github.com/kirodotdev/KiroCrew/pull/47499",
+      "repo": "kirodotdev/KiroCrew",
+      "reason": "per_repo_cap"
+    },
+    {
+      "url": "https://github.com/kirodotdev/KiroCrew/pull/46867",
+      "repo": "kirodotdev/KiroCrew",
+      "reason": "per_repo_cap"
+    },
+    {
+      "url": "https://github.com/UKGovernmentBEIS/inspect_ai/pull/6921",
+      "repo": "UKGovernmentBEIS/inspect_ai",
+      "reason": "per_repo_cap"
+    },
+    {
+      "url": "https://github.com/kirodotdev/KiroCrew/pull/47276",
+      "repo": "kirodotdev/KiroCrew",
+      "reason": "per_repo_cap"
+    },
+    {
+      "url": "https://github.com/kirodotdev/KiroCrew/pull/46275",
+      "repo": "kirodotdev/KiroCrew",
+      "reason": "per_repo_cap"
+    },
+    {
+      "url": "https://github.com/kirodotdev/KiroCrew/pull/47070",
+      "repo": "kirodotdev/KiroCrew",
+      "reason": "per_repo_cap"
+    },
+    {
+      "url": "https://github.com/kirodotdev/KiroCrew/pull/46242",
+      "repo": "kirodotdev/KiroCrew",
+      "reason": "per_repo_cap"
+    },
+    {
+      "url": "https://github.com/ROCm/aiter/pull/9294",
+      "repo": "ROCm/aiter",
+      "reason": "per_repo_cap"
+    },
+    {
+      "url": "https://github.com/kirodotdev/KiroCrew/pull/46583",
+      "repo": "kirodotdev/KiroCrew",
+      "reason": "per_repo_cap"
+    },
+    {
+      "url": "https://github.com/kirodotdev/KiroCrew/pull/46730",
+      "repo": "kirodotdev/KiroCrew",
+      "reason": "per_repo_cap"
+    },
+    {
+      "url": "https://github.com/kirodotdev/KiroCrew/pull/46607",
+      "repo": "kirodotdev/KiroCrew",
+      "reason": "per_repo_cap"
+    },
+    {
+      "url": "https://github.com/kirodotdev/KiroCrew/pull/46623",
+      "repo": "kirodotdev/KiroCrew",
+      "reason": "per_repo_cap"
+    },
+    {
+      "url": "https://github.com/kirodotdev/KiroCrew/pull/47846",
+      "repo": "kirodotdev/KiroCrew",
+      "reason": "per_repo_cap"
+    },
+    {
+      "url": "https://github.com/ROCm/aiter/pull/9282",
+      "repo": "ROCm/aiter",
+      "reason": "per_repo_cap"
+    },
+    {
+      "url": "https://github.com/kirodotdev/KiroCrew/pull/46511",
+      "repo": "kirodotdev/KiroCrew",
+      "reason": "per_repo_cap"
+    },
+    {
+      "url": "https://github.com/kirodotdev/KiroCrew/pull/46890",
+      "repo": "kirodotdev/KiroCrew",
+      "reason": "per_repo_cap"
+    },
+    {
+      "url": "https://github.com/UKGovernmentBEIS/inspect_ai/pull/6985",
+      "repo": "UKGovernmentBEIS/inspect_ai",
+      "reason": "per_repo_cap"
+    },
+    {
+      "url": "https://github.com/kirodotdev/KiroCrew/pull/46307",
+      "repo": "kirodotdev/KiroCrew",
+      "reason": "per_repo_cap"
+    },
+    {
+      "url": "https://github.com/zortos293/Lichii/pull/2946",
+      "repo": "zortos293/Lichii",
+      "reason": "per_repo_cap"
+    },
+    {
+      "url": "https://github.com/kirodotdev/KiroCrew/pull/47053",
+      "repo": "kirodotdev/KiroCrew",
+      "reason": "per_repo_cap"
+    },
+    {
+      "url": "https://github.com/kirodotdev/KiroCrew/pull/47138",
+      "repo": "kirodotdev/KiroCrew",
+      "reason": "per_repo_cap"
+    },
+    {
+      "url": "https://github.com/kirodotdev/KiroCrew/pull/46972",
+      "repo": "kirodotdev/KiroCrew",
+      "reason": "per_repo_cap"
+    },
+    {
+      "url": "https://github.com/kirodotdev/KiroCrew/pull/47121",
+      "repo": "kirodotdev/KiroCrew",
+      "reason": "per_repo_cap"
+    },
+    {
+      "url": "https://github.com/kirodotdev/KiroCrew/pull/46785",
+      "repo": "kirodotdev/KiroCrew",
+      "reason": "per_repo_cap"
+    },
+    {
+      "url": "https://github.com/superdesigndev/treg/pull/2276",
+      "repo": "superdesigndev/treg",
+      "reason": "per_repo_cap"
+    },
+    {
+      "url": "https://github.com/ModelCloud/GPTQModel/pull/6753",
+      "repo": "ModelCloud/GPTQModel",
+      "reason": "per_repo_cap"
+    },
+    {
+      "url": "https://github.com/kirodotdev/KiroCrew/pull/47539",
+      "repo": "kirodotdev/KiroCrew",
+      "reason": "per_repo_cap"
+    },
+    {
+      "url": "https://github.com/ROCm/aiter/pull/9246",
+      "repo": "ROCm/aiter",
+      "reason": "per_repo_cap"
+    },
+    {
+      "url": "https://github.com/kirodotdev/KiroCrew/pull/46331",
+      "repo": "kirodotdev/KiroCrew",
+      "reason": "per_repo_cap"
+    },
+    {
+      "url": "https://github.com/kirodotdev/KiroCrew/pull/47836",
+      "repo": "kirodotdev/KiroCrew",
+      "reason": "per_repo_cap"
+    },
+    {
+      "url": "https://github.com/kirodotdev/KiroCrew/pull/47173",
+      "repo": "kirodotdev/KiroCrew",
+      "reason": "per_repo_cap"
+    },
+    {
+      "url": "https://github.com/kirodotdev/KiroCrew/pull/46279",
+      "repo": "kirodotdev/KiroCrew",
+      "reason": "per_repo_cap"
+    },
+    {
+      "url": "https://github.com/kirodotdev/KiroCrew/pull/47223",
+      "repo": "kirodotdev/KiroCrew",
+      "reason": "per_repo_cap"
+    },
+    {
+      "url": "https://github.com/kirodotdev/KiroCrew/pull/47569",
+      "repo": "kirodotdev/KiroCrew",
+      "reason": "per_repo_cap"
+    },
+    {
+      "url": "https://github.com/MrNeRF/LichtFeld-Studio/pull/4349",
+      "repo": "MrNeRF/LichtFeld-Studio",
+      "reason": "per_repo_cap"
+    },
+    {
+      "url": "https://github.com/kirodotdev/KiroCrew/pull/46179",
+      "repo": "kirodotdev/KiroCrew",
+      "reason": "per_repo_cap"
+    },
+    {
+      "url": "https://github.com/kirodotdev/KiroCrew/pull/46849",
+      "repo": "kirodotdev/KiroCrew",
+      "reason": "per_repo_cap"
+    },
+    {
+      "url": "https://github.com/kunkundi/crossdesk/pull/716",
+      "repo": "kunkundi/crossdesk",
+      "reason": "per_repo_cap"
+    },
+    {
+      "url": "https://github.com/kunkundi/crossdesk/pull/665",
+      "repo": "kunkundi/crossdesk",
+      "reason": "per_repo_cap"
+    },
+    {
+      "url": "https://github.com/kirodotdev/KiroCrew/pull/46371",
+      "repo": "kirodotdev/KiroCrew",
+      "reason": "per_repo_cap"
+    },
+    {
+      "url": "https://github.com/kirodotdev/KiroCrew/pull/46864",
+      "repo": "kirodotdev/KiroCrew",
+      "reason": "per_repo_cap"
+    },
+    {
+      "url": "https://github.com/superdesigndev/treg/pull/2336",
+      "repo": "superdesigndev/treg",
+      "reason": "per_repo_cap"
+    },
+    {
+      "url": "https://github.com/superdesigndev/treg/pull/2306",
+      "repo": "superdesigndev/treg",
+      "reason": "per_repo_cap"
+    },
+    {
+      "url": "https://github.com/kirodotdev/KiroCrew/pull/47449",
+      "repo": "kirodotdev/KiroCrew",
+      "reason": "per_repo_cap"
+    },
+    {
+      "url": "https://github.com/google-ai-edge/LiteRT/pull/12734",
+      "repo": "google-ai-edge/LiteRT",
+      "reason": "per_repo_cap"
+    },
+    {
+      "url": "https://github.com/kirodotdev/KiroCrew/pull/46599",
+      "repo": "kirodotdev/KiroCrew",
+      "reason": "per_repo_cap"
+    },
+    {
+      "url": "https://github.com/kirodotdev/KiroCrew/pull/47515",
+      "repo": "kirodotdev/KiroCrew",
+      "reason": "per_repo_cap"
+    },
+    {
+      "url": "https://github.com/ROCm/aiter/pull/9197",
+      "repo": "ROCm/aiter",
+      "reason": "per_repo_cap"
+    },
+    {
+      "url": "https://github.com/kvcache-ai/Mooncake/pull/6123",
+      "repo": "kvcache-ai/Mooncake",
+      "reason": "per_repo_cap"
+    }
+  ]
+}
