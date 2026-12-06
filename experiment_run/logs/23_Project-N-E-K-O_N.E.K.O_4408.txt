@@ -1,0 +1,9 @@
+Fetching https://github.com/Project-N-E-K-O/N.E.K.O/pull/4408 from GitHub...
+Author association: CONTRIBUTOR. (external contributor — zero comments is a stronger 'nothing to find' signal)
+Analyzing changes — sending to gemini-3.5-flash-lite...
+
+Adds a test reset mechanism and autouse pytest fixture for the process-wide asyncio character config mutation lock to prevent event loop binding leaks across unit tests under Python 3.11.
+
+Low risk: utils/character_memory.py, tests/unit/conftest.py, tests/unit/test_character_config_mutation_lock_isolation.py
+
+Nothing flagged. Looks clean.

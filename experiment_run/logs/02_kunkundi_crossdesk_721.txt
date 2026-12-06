@@ -1,0 +1,9 @@
+Fetching https://github.com/kunkundi/crossdesk/pull/721 from GitHub...
+Author association: CONTRIBUTOR. (external contributor — zero comments is a stronger 'nothing to find' signal)
+Analyzing changes — sending to gemini-3.5-flash-lite...
+
+Explicitly use UTF-8 encoding for reading and writing release manifests and text files across platforms.
+
+Low risk: .github/scripts/update_version_manifest.py
+
+Nothing flagged. Looks clean.

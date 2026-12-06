@@ -1,0 +1,12 @@
+Fetching https://github.com/whitecircle/halo/pull/362 from GitHub...
+Author association: CONTRIBUTOR. (external contributor — zero comments is a stronger 'nothing to find' signal)
+Analyzing changes — sending to gemini-3.5-flash-lite...
+Checking flagged files for unverified assumptions...
+
+This PR improves the gloo harness hang reporting by collecting individual thread states from /proc and routing python stack dumps through dedicated pipes rather than shared stderr.
+
+🔴 tests/common/gloo.py
+   This code handles process orchestration, signal delivery across threads, and inter-process communication pipes for fault diagnosis during hangs; concurrency and signaling subtleties here can lead to deadlocks or missed stack dumps.
+   ↳ "stack_readers, stack_writers = zip(*(mp.Pipe(duplex=False) for _ in range(nprocs)), strict=True)"
+
+1 file(s) worth a second look before you push.

@@ -1,0 +1,9 @@
+Fetching https://github.com/google-ai-edge/LiteRT/pull/12785 from GitHub...
+Author association: NONE. (external contributor — zero comments is a stronger 'nothing to find' signal)
+Analyzing changes — sending to gemini-3.5-flash-lite...
+
+Fixed help message text for external delegate options from comma-separated to semicolon-separated.
+
+Low risk: tflite/tools/delegates/external_delegate_provider.cc
+
+Nothing flagged. Looks clean.

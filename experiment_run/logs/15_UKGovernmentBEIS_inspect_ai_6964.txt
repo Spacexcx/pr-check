@@ -1,0 +1,9 @@
+Fetching https://github.com/UKGovernmentBEIS/inspect_ai/pull/6964 from GitHub...
+Author association: CONTRIBUTOR. (external contributor — zero comments is a stronger 'nothing to find' signal)
+Analyzing changes — sending to gemini-3.5-flash-lite...
+
+Fixes the Google agent bridge to replace placeholder thought signatures with real embedded reasoning signatures.
+
+Low risk: src/inspect_ai/agent/_bridge/google_api_impl.py
+
+Nothing flagged. Looks clean.

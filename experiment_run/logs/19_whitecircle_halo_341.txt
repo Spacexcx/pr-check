@@ -1,0 +1,9 @@
+Fetching https://github.com/whitecircle/halo/pull/341 from GitHub...
+Author association: CONTRIBUTOR. (external contributor — zero comments is a stronger 'nothing to find' signal)
+Analyzing changes — sending to gemini-3.5-flash-lite...
+
+The PR introduces a config-time validation check to prevent simultaneous use of `use_peft` and `init_from_scratch` in training scripts, adding accompanying unit tests and documentation updates.
+
+Low risk: halo/configs/parallelism_arguments.py, halo/entrypoints/script.py
+
+Nothing flagged. Looks clean.

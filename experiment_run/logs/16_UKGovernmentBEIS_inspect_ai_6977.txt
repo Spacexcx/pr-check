@@ -1,0 +1,9 @@
+Fetching https://github.com/UKGovernmentBEIS/inspect_ai/pull/6977 from GitHub...
+Author association: COLLABORATOR. (author association: COLLABORATOR — zero comments may just mean trusted/commit-access author, not 'nothing to find')
+Analyzing changes — sending to gemini-3.5-flash-lite...
+
+Fixed Anthropic fallback_models configuration to be ignored with a warning on Claude models that do not support the fallbacks parameter, rather than failing the request with a 400 error.
+
+Low risk: src/inspect_ai/model/_providers/anthropic.py
+
+Nothing flagged. Looks clean.

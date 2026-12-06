@@ -1,0 +1,13 @@
+Fetching https://github.com/zortos293/Lichii/pull/2931 from GitHub...
+Author association: OWNER. (author association: OWNER — zero comments may just mean trusted/commit-access author, not 'nothing to find')
+Analyzing changes — sending to gemini-3.5-flash-lite...
+Checking flagged files for unverified assumptions...
+
+Fixed controller overlay issue by changing loop control flow to continue updating remaining applet resources instead of returning early.
+
+🟡 src/hid_core/resources/npad/npad.cpp
+   Changing loop control flow from return to continue alters iteration over applet resources during controller state updates, which could impact event delivery ordering or receiver expectations.
+   ↳ "continue;"
+   ⚠ Assumes: The target event receivers or applet resources rely on a specific strict ordering of event delivery that changing from return to continue would violate. — verify before trusting this flag
+
+1 file(s) worth a second look before you push.

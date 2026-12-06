@@ -1,0 +1,9 @@
+Fetching https://github.com/frappe/press/pull/8400 from GitHub...
+Author association: CONTRIBUTOR. (external contributor — zero comments is a stronger 'nothing to find' signal)
+Analyzing changes — sending to gemini-3.5-flash-lite...
+
+Fixes team-change request cancellations and validation so that new owners can cancel or send requests even if older transfer requests from previous owners are still pending.
+
+Low risk: press/press/doctype/team_change/team_change.py, press/press/doctype/team_change/pending_request.py
+
+Nothing flagged. Looks clean.

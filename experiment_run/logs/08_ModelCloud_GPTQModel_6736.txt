@@ -1,0 +1,7 @@
+Fetching https://github.com/ModelCloud/GPTQModel/pull/6736 from GitHub...
+Author association: COLLABORATOR. (author association: COLLABORATOR — zero comments may just mean trusted/commit-access author, not 'nothing to find')
+Analyzing changes — sending to gemini-3.5-flash-lite...
+
+Tune FITQ GEMV split target for Apple M5 Ultra in MLX Metal, adding device-aware split selection and tests.
+
+Nothing flagged. Looks clean.

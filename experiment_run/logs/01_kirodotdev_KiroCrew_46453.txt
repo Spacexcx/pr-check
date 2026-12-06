@@ -1,0 +1,9 @@
+Fetching https://github.com/kirodotdev/KiroCrew/pull/46453 from GitHub...
+Author association: COLLABORATOR. (author association: COLLABORATOR — zero comments may just mean trusted/commit-access author, not 'nothing to find')
+Analyzing changes — sending to gemini-3.5-flash-lite...
+
+Add a conftest floor seam fixture _pin_own_host_names to keep backend tests from performing DNS lookups or route probes for the host they run on, along with accompanying tests.
+
+Low risk: test/conftest_floor_seams.py
+
+Nothing flagged. Looks clean.

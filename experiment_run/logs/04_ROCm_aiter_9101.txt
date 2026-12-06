@@ -1,0 +1,9 @@
+Fetching https://github.com/ROCm/aiter/pull/9101 from GitHub...
+Author association: NONE. (external contributor — zero comments is a stronger 'nothing to find' signal)
+Analyzing changes — sending to gemini-3.5-flash-lite...
+
+The changes fix an incorrect split merge count (`mgc`) for gfx950 bf16 gqa128 MLA decode kernels by updating `mgc` to match the actual tile size written by stage 1, and add corresponding test coverage.
+
+Low risk: aiter/mla.py, op_tests/test_mla.py
+
+Nothing flagged. Looks clean.

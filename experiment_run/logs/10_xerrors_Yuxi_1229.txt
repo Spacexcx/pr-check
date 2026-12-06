@@ -1,0 +1,7 @@
+Fetching https://github.com/xerrors/Yuxi/pull/1229 from GitHub...
+Author association: OWNER. (author association: OWNER — zero comments may just mean trusted/commit-access author, not 'nothing to find')
+Analyzing changes — sending to gemini-3.5-flash-lite...
+
+The changes correctly implement the hiding of the knowledge base plugin candidate when the knowledge base feature is disabled via the YUXI_KNOWLEDGE_ENABLED capability flag, updating registries, context resolving, API validation, and documentation.
+
+Nothing flagged. Looks clean.

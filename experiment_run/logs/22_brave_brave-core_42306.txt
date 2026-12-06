@@ -1,0 +1,7 @@
+Fetching https://github.com/brave/brave-core/pull/42306 from GitHub...
+Author association: MEMBER. (author association: MEMBER — zero comments may just mean trusted/commit-access author, not 'nothing to find')
+Analyzing changes — sending to gemini-3.5-flash-lite...
+
+Adds logic to Brave extension popup sheet on Android to allow popups to report their own width and zoom narrower ones in to fill the sheet up to 1.5x.
+
+Nothing flagged. Looks clean.

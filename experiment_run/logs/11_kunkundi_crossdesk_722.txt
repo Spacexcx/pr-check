@@ -1,0 +1,7 @@
+Fetching https://github.com/kunkundi/crossdesk/pull/722 from GitHub...
+Author association: CONTRIBUTOR. (external contributor — zero comments is a stronger 'nothing to find' signal)
+Analyzing changes — sending to gemini-3.5-flash-lite...
+
+Restores Caps Lock toggling on headless macOS instances by combining CoreGraphics and IOHID modifier lock states.
+
+Nothing flagged. Looks clean.
