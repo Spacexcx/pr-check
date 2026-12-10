@@ -1454,6 +1454,27 @@ def main():
     )
 
     parser.add_argument(
+        "--diff-range",
+        type=str,
+        default=None,
+        help="Git diff range (<base>..<head>) to analyze from local git repository",
+    )
+
+    parser.add_argument(
+        "--extra-context",
+        type=str,
+        default=None,
+        help="Path to extra context file appended after main context",
+    )
+
+    parser.add_argument(
+        "--dump-input",
+        type=str,
+        default=None,
+        help="Write exact model input context to file",
+    )
+
+    parser.add_argument(
         "--key",
         type=str,
         default=None,
@@ -1510,8 +1531,13 @@ def main():
     # Repository check
     # ---------------------------------------------------------------
 
+    if args.diff_range and not is_git_repo():
+        print(f"{RED}Error: --diff-range requires a git repository.{RESET}")
+        sys.exit(1)
+
     if (
         not args.pr
+        and not args.diff_range
         and not is_git_repo()
     ):
         print(f"{YELLOW}[pr-check] No active git repository detected in this directory.{RESET}")
@@ -1549,6 +1575,22 @@ def main():
             args.pr
         )
 
+    elif args.diff_range:
+        if ".." not in args.diff_range:
+            print(f"{RED}Invalid --diff-range. Expected <base>..<head>{RESET}")
+            sys.exit(1)
+        head_ref = args.diff_range.split("..", 1)[1]
+        res = run_git(["diff", args.diff_range])
+        if not res or res.returncode != 0:
+            print(f"{RED}Git diff failed for range: {args.diff_range}{RESET}")
+            sys.exit(1)
+        diff_text = res.stdout
+        if not diff_text or not diff_text.strip():
+            print(f"{GREEN}No changes detected.{RESET}")
+            sys.exit(0)
+        source_shas = {fn: head_ref for fn in get_changed_filenames(diff_text)}
+        context_text = build_context(diff_text, source_shas=source_shas)
+
     else:
         (
             diff_text,
@@ -1576,6 +1618,14 @@ def main():
             diff_text,
             source_shas=source_shas,
         )
+
+    if args.extra_context:
+        extra_txt = Path(args.extra_context).read_text(encoding="utf-8")
+        if extra_txt:
+            context_text = context_text + "\n\n" + extra_txt
+
+    if args.dump_input:
+        Path(args.dump_input).write_text(context_text, encoding="utf-8")
 
     # ---------------------------------------------------------------
     # Gemini analysis
