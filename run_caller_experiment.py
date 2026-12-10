@@ -358,9 +358,9 @@ def main():
                 continue
             c = case_map[item["case_id"]]
             cdir, ctx_file = fetched_dirs[c["id"]]
-            print(f"[{item['order']}/{len(schedule)}] Kosuluyor: {rid} ({c['id']})...")
+            print(f"[{item['order']}/{len(schedule)}] Kosuluyor: {rid}...")
             res = run_single_trial(c, item["condition"], item["trial"], rid, cdir, ctx_file, out_dir)
-            print(f"  -> status={res['status']} | input_len={res['input_len']}")
+            print(f"  -> status={res['status']}")
             with results_path.open("a", encoding="utf-8") as jf:
                 jf.write(json.dumps(res) + "\n")
                 jf.flush()
