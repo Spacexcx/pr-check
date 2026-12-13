@@ -55,11 +55,13 @@ def on_rm_error(func, path, exc_info):
 
 def resolve_full_shas(repo, short_base, short_head):
     token = os.environ.get("GITHUB_TOKEN", "")
+
     def gh(u):
         h = {"Accept": "application/vnd.github+json", "User-Agent": "caller-exp"}
         if token:
             h["Authorization"] = f"Bearer {token}"
         return json.loads(urllib.request.urlopen(urllib.request.Request(u, headers=h), timeout=20).read().decode())
+
     b = gh(f"https://api.github.com/repos/{repo}/commits/{short_base}")["sha"]
     hd = gh(f"https://api.github.com/repos/{repo}/commits/{short_head}")["sha"]
     return b, hd
@@ -67,11 +69,13 @@ def resolve_full_shas(repo, short_base, short_head):
 
 def get_dry_run_cases():
     token = os.environ.get("GITHUB_TOKEN", "")
+
     def gh(u):
         h = {"Accept": "application/vnd.github+json", "User-Agent": "caller-exp"}
         if token:
             h["Authorization"] = f"Bearer {token}"
         return json.loads(urllib.request.urlopen(urllib.request.Request(u, headers=h), timeout=20).read().decode())
+
     out = []
     for item in DRY_RUN_PRS:
         repo = item["repo"]
@@ -87,6 +91,7 @@ def get_dry_run_cases():
             "base": base_sha,
             "head": pr["head"]["sha"],
         })
+
     return out
 
 
@@ -112,10 +117,13 @@ def extract_caller_context(work_dir, base, head):
             if not m:
                 hunks_without_header += 1
                 continue
+
             raw_name = m.group(1).split("::")[-1]
+
             if raw_name in IGNORE_SYMS or len(raw_name) <= 3:
                 hunks_without_header += 1
                 continue
+
             if raw_name not in seen_funcs:
                 seen_funcs.add(raw_name)
                 changed_functions.append(raw_name)
@@ -128,6 +136,8 @@ def extract_caller_context(work_dir, base, head):
     )
 
     all_hits = []
+    timeouts = []
+
     for fn_name in sorted(changed_functions):
         try:
             grep_res = subprocess.run(
@@ -139,8 +149,10 @@ def extract_caller_context(work_dir, base, head):
                 encoding="utf-8",
                 errors="replace",
             )
+
         except subprocess.TimeoutExpired:
             print(f"    [!] Grep zaman asimi ({fn_name}) - atlandi.")
+            timeouts.append(fn_name)
             continue
 
         if grep_res.returncode != 0:
@@ -149,18 +161,23 @@ def extract_caller_context(work_dir, base, head):
         for hit_line in grep_res.stdout.splitlines():
             # Format: <head>:<path>:<line>:<code...>
             parts = hit_line.split(":", 3)
+
             if len(parts) < 4:
                 continue
+
             file_path_str = parts[1].replace("\\", "/")
             lno = int(parts[2]) if parts[2].isdigit() else 0
             code_line = parts[3].strip()
 
             if file_path_str in changed_files:
                 continue
+
             if any(file_path_str.startswith(ign) or f"/{ign}" in file_path_str for ign in IGNORE_DIRS):
                 continue
+
             if code_line.startswith("//") or code_line.startswith("/*") or code_line.startswith("*"):
                 continue
+
             all_hits.append((file_path_str, lno, fn_name))
 
     # Dosya yoluna göre alfabetik, sonra satır numarası; ilk 5 çağrı
@@ -176,17 +193,21 @@ def extract_caller_context(work_dir, base, head):
             ["git", "show", f"{head}:{fn}"],
             cwd=work_dir, capture_output=True, text=True, encoding="utf-8", errors="replace",
         )
+
         if show_res.returncode != 0:
             continue
+
         lines = show_res.stdout.splitlines()
         start = max(0, lno - 1 - CONTEXT_HALF_WINDOW)
         end = min(len(lines), lno + CONTEXT_HALF_WINDOW)
+
         snippet = "\n".join(f"{i+1:4d} | {lines[i]}" for i in range(start, end))
         block = f"=== CALLER CONTEXT: {fn}:{lno} (matches '{fn_name}(') ===\n{snippet}"
 
         if total_chars + len(block) > MAX_CALLER_CONTEXT_CHARS:
             truncated_by_budget += 1
             continue
+
         caller_blocks.append(block)
         total_chars += len(block) + 2
 
@@ -198,8 +219,16 @@ def extract_caller_context(work_dir, base, head):
         "included_blocks": len(caller_blocks),
         "truncated_by_50k_cap": truncated_by_budget,
         "caller_chars": total_chars,
+        "timeouts": timeouts,
     }
-    return "\n\n".join(caller_blocks), log_info
+
+    caller_context = "\n\n".join(caller_blocks)
+
+    log_info["empty_context"] = (
+        log_info["included_blocks"] == 0 or not caller_context.strip()
+    )
+
+    return caller_context, log_info
 
 
 def sha256_file(path: Path) -> str:
@@ -208,12 +237,14 @@ def sha256_file(path: Path) -> str:
 
 def run_single_trial(case, condition, trial_idx, run_id, case_dir, caller_ctx_file, out_dir):
     dump_file = out_dir / "inputs" / f"{run_id}.txt"
+
     cmd = [
         sys.executable,
         str(PR_CHECK_PATH),
         "--diff-range", f"{case['base']}..{case['head']}",
         "--dump-input", str(dump_file.resolve()),
     ]
+
     if condition == "caller" and caller_ctx_file and caller_ctx_file.exists():
         cmd.extend(["--extra-context", str(caller_ctx_file.resolve())])
 
@@ -221,7 +252,16 @@ def run_single_trial(case, condition, trial_idx, run_id, case_dir, caller_ctx_fi
     env["PYTHONUTF8"] = "1"
     env["PYTHONIOENCODING"] = "utf-8"
 
-    proc = subprocess.run(cmd, cwd=case_dir, capture_output=True, text=True, encoding="utf-8", errors="replace", env=env)
+    proc = subprocess.run(
+        cmd,
+        cwd=case_dir,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+        env=env,
+    )
+
     raw_out = ANSI_RE.sub("", (proc.stdout or "") + "\n" + (proc.stderr or "")).strip()
 
     # Körlenmiş log: sadece case/pr ve araç çıktısı (A/B bilgisi gizli)
@@ -234,12 +274,14 @@ def run_single_trial(case, condition, trial_idx, run_id, case_dir, caller_ctx_fi
 
     flagged = "worth a second look" in raw_out
     clean = "Nothing flagged. Looks clean." in raw_out
+
     failed = (
         proc.returncode not in (0, 1)
         or "Gemini API unavailable" in raw_out
         or "Gemini API error" in raw_out
         or "Could not parse model response" in raw_out
     )
+
     status = "failed" if failed else ("flagged" if flagged else ("clean" if clean else "unknown"))
 
     return {
@@ -278,74 +320,131 @@ def main():
     if args.dry_run:
         cases = get_dry_run_cases()
         trials_count = 1
+
     else:
         cases = []
+
         for c in CASES:
             b, h = resolve_full_shas(c["repo"], c["base"], c["head"])
             cases.append({**c, "base": b, "head": h})
+
         trials_count = 3
 
     # Körlenmiş çalışma sırası oluştur (veya mevcut mapping.json'u koru)
     if mapping_path.exists():
         schedule = json.loads(mapping_path.read_text(encoding="utf-8"))["runs"]
+
     else:
         raw_runs = []
+
         for c in cases:
             for cond in ("baseline", "caller"):
                 for t in range(1, trials_count + 1):
                     raw_runs.append({"case_id": c["id"], "condition": cond, "trial": t})
+
         rng = random.Random(args.seed)
         rng.shuffle(raw_runs)
+
         schedule = []
+
         for idx, r in enumerate(raw_runs, 1):
             token_hex = f"{rng.getrandbits(32):08x}"
+
             schedule.append({
                 "order": idx,
                 "run_id": f"run_{idx:02d}_{token_hex}",
                 **r,
             })
-        mapping_path.write_text(json.dumps({"seed": args.seed, "runs": schedule}, indent=2), encoding="utf-8")
+
+        mapping_path.write_text(
+            json.dumps({"seed": args.seed, "runs": schedule}, indent=2),
+            encoding="utf-8",
+        )
 
     completed_ids = set()
+
     if results_path.exists():
+        minimal_rows = []
+
         for line in results_path.read_text(encoding="utf-8").splitlines():
             if line.strip():
-                completed_ids.add(json.loads(line)["run_id"])
+                old_result = json.loads(line)
+
+                minimal_result = {
+                    "run_id": old_result["run_id"],
+                    "status": old_result["status"],
+                    "input_sha256": old_result["input_sha256"],
+                }
+
+                completed_ids.add(minimal_result["run_id"])
+                minimal_rows.append(json.dumps(minimal_result))
+
+        results_path.write_text(
+            "".join(row + "\n" for row in minimal_rows),
+            encoding="utf-8",
+        )
 
     if not args.dry_run and not args.run and not args.prepare_only:
         parser.print_help()
         return
 
     work_root = Path("tmp_caller_repos")
+
     if work_root.exists():
         shutil.rmtree(work_root, onerror=on_rm_error)
+
     work_root.mkdir()
 
     try:
         case_map = {c["id"]: c for c in cases}
         callers_log = {}
+
         ctx_dir = out_dir / "caller_contexts"
         ctx_dir.mkdir(exist_ok=True)
 
         # Her vaka icin repoyu cek ve caller baglamini hazirla
         fetched_dirs = {}
+
         for idx, c in enumerate(cases, 1):
             print(f"[{idx}/{len(cases)}] Fetch & Caller Cikarimi: {c['id']} ({c['repo']}#{c['pr']})")
+
             cdir = work_root / c["id"]
             cdir.mkdir()
+
             subprocess.run(["git", "init", "-q"], cwd=cdir, check=True)
+
             subprocess.run(
-                ["git", "-c", "protocol.version=2", "fetch", "-q", "--depth", "1", f"https://github.com/{c['repo']}.git", c["base"], c["head"]],
-                cwd=cdir, check=True,
+                [
+                    "git", "-c", "protocol.version=2", "fetch",
+                    "-q", "--depth", "1",
+                    f"https://github.com/{c['repo']}.git",
+                    c["base"], c["head"],
+                ],
+                cwd=cdir,
+                check=True,
             )
+
             caller_txt, c_info = extract_caller_context(cdir, c["base"], c["head"])
+
             ctx_file = ctx_dir / f"{c['id']}.txt"
+
             if caller_txt:
                 ctx_file.write_text(caller_txt, encoding="utf-8")
+
+            # Hash, dosyaya yazilan UTF-8 icerikle aynidir; bos baglamda
+            # bos bayt dizisinin SHA256 ozeti kaydedilir.
+            c_info["context_sha256"] = hashlib.sha256(
+                caller_txt.encode("utf-8")
+            ).hexdigest()
+
             callers_log[c["id"]] = c_info
             fetched_dirs[c["id"]] = (cdir, ctx_file)
 
-        callers_log_path.write_text(json.dumps(callers_log, indent=2), encoding="utf-8")
+        callers_log_path.write_text(
+            json.dumps(callers_log, indent=2),
+            encoding="utf-8",
+        )
+
         if args.prepare_only:
             print("Hazirlik tamamlandi.")
             return
@@ -353,17 +452,40 @@ def main():
         # Körlenmiş sırada çalıştır
         for item in schedule:
             rid = item["run_id"]
+
             if rid in completed_ids:
                 print(f"Atlandi (zaten tamamlandi): {rid}")
                 continue
+
             c = case_map[item["case_id"]]
             cdir, ctx_file = fetched_dirs[c["id"]]
+
             print(f"[{item['order']}/{len(schedule)}] Kosuluyor: {rid}...")
-            res = run_single_trial(c, item["condition"], item["trial"], rid, cdir, ctx_file, out_dir)
+
+            res = run_single_trial(
+                c,
+                item["condition"],
+                item["trial"],
+                rid,
+                cdir,
+                ctx_file,
+                out_dir,
+            )
+
             print(f"  -> status={res['status']}")
+
+            # Sonuc dosyasi kosul/vaka eslemesini aciga cikarmayan minimal
+            # alanlarla sinirli tutulur.
+            blind_result = {
+                "run_id": rid,
+                "status": res["status"],
+                "input_sha256": res["input_sha256"],
+            }
+
             with results_path.open("a", encoding="utf-8") as jf:
-                jf.write(json.dumps(res) + "\n")
+                jf.write(json.dumps(blind_result) + "\n")
                 jf.flush()
+
             time.sleep(1.0)
 
     finally:
