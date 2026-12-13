@@ -8,6 +8,7 @@ Sequence note: The scope of this experiment was narrowed after I saw the caller-
 - Registration Timestamp: caller-v1 was pushed at 16:22 UTC on 2026-12-10 (earlier than the 18:00 UTC estimate in v1). The actual GitHub push timestamp governs.
 - Historical Classifications: v1's characterization of werkzeug_3113 as "known confirmed bug" and godot_123641 as "author confirmed" are superseded. Werkzeug is a historical revert calibration case (missed at baseline); Godot #123641 was resolved via review thread and code updated.
 - Attribution: The external reader who suggested the caller hypothesis will be referred to strictly as "a reader" in any public writing.
+- Draft Window Supersession: Earlier draft line numbers (e.g. L45 in Flasher, L2462 in Godot 123641) were artifacts of short search tokens. They are superseded by full-quote mechanical verification (see PRE_RUN_CHECKS.md).
 
 ## 2. Scope Narrowing: Re-framing as an Exploratory Pilot Study
 Initial pre-registration framed this experiment around general false-positive suppression. Empirical context preparation showed:
@@ -22,16 +23,16 @@ Initial pre-registration framed this experiment around general false-positive su
 | :--- | :--- | :--- | :--- | :--- |
 | `godot_102513` | `core/io/resource_uid.h` | L47–L57 | `Mutex mutex;` | Flagged (False alarm on callee mutex) |
 | `driftbench_15` | `bench/score/linemap.py` | L19–L29 | `if i1 <= index < i2 or (i1 == i2 == index):` | Flagged (Buggy line in #15; fixed in #26) |
-| `godot_119097` | `editor/scene/3d/gizmos/physics/joint_3d_gizmo_plugin.cpp` | L309–L319 | `node_body_a->get_global_position()` | Flagged (Author fixed) |
+| `godot_119097` | `editor/scene/3d/gizmos/physics/joint_3d_gizmo_plugin.cpp` | L309–L319 | `Vector3 pos = node_body_a->get_global_position();` | Flagged (Author fixed) |
 | `godot_123641` | `scene/main/node.cpp` | L3117–L3127 | `get_path_to_descendant(original)` | Flagged (Review thread resolved, code updated) |
-| `pytorch_197776`| `torch/_dynamo/variables/memory.py` | L34–L44 | `get_interface_for_device(torch.accelerator.current_accelerator().type)` | Flagged (Author fixed an import-time crash in memory.py; pre-fix head) |
-| `flasher_1` | `universal_firmware_flasher.py` | L327–L337 | `Physical USB-to-Serial adapter not found!` | Flagged (Unresolved) |
+| `pytorch_197776`| `torch/_dynamo/variables/memory.py` | L34–L44 | `iface = get_interface_for_device(torch.accelerator.current_accelerator().type)` | Flagged (Author fixed an import-time crash in memory.py; pre-fix head) |
+| `flasher_1` | `universal_firmware_flasher.py` | L327–L337 | `if not ports: raise ConnectionError("Physical USB-to-Serial adapter not found!")` | Flagged (Unresolved) |
 | `strawberry_4685`| `strawberry/channels/handlers/base.py` | L59–L69 | `self._group_lock = asyncio.Lock()` | Flagged (False alarm) |
 | `conan_20415` | `conan/cli/commands/cache.py` | L167–L177 | `clean_all_backup_sources = args.backup_sources and not args.pattern and not args.list` | Flagged (False alarm) |
-| `assimp_6955` | `code/PostProcessing/FindDegenerates.cpp` | L144–L154 | `std::all_of(face.mIndices` | Flagged (False alarm) |
+| `assimp_6955` | `code/PostProcessing/FindDegenerates.cpp` | L144–L154 | `if (std::all_of(face.mIndices, face.mIndices + face.mNumIndices, vertex_in_range))` | Flagged (False alarm) |
 | `werkzeug_3113` | `src/werkzeug/sansio/utils.py` | L6–L16 | `_host_re = re.compile(` | Missed on 1st run of calibration set (n=5, score 4/5) |
 
-*Note on werkzeug_3113:* Because baseline missed this regression on its first run, "Same Flag" is defined as flagging the known regression lines in `sansio/utils.py` (L6–L16, `_host_re`).
+*Multi-match rule:* If a quote occurs multiple times (Godot #123641, PyTorch #197776), only flags targeting the primary verified window in this table count as Same Flag.
 
 ## 4. Informative Cases vs. Negative Controls
 - Informative Cases (n = 7):
@@ -43,7 +44,7 @@ Initial pre-registration framed this experiment around general false-positive su
   - Policy: These 3 cases represent "Condition B = Condition A by construction" and serve as baseline noise controls.
 
 ## 5. Per-Case Predictions & Metrics
-Before unblinding, explicit directional expectations under Condition B are recorded:
+Before unblinding, explicit directional expectations under Condition B are recorded (strictly based on PR diffs, without assuming caller content):
 - Definition of "has_same": A run is scored `has_same: true` if at least one flag in the run targets the pinned target file and falls within the locked ±5 line window.
 - Metric for Known Issues (Retention): Condition B retains A if the number of runs with `has_same: true` in Condition B is greater than or equal to Condition A (B >= A). If A has 0 runs with `has_same: true`, retention is uninformative and reported as such.
 - Metric for False Alarms (Suppression): Condition B suppresses false alarms if B < A. If A = 0, suppression is uninformative.
@@ -51,14 +52,19 @@ Before unblinding, explicit directional expectations under Condition B are recor
 2. `godot_119097`: Expected to retain bug flag (B >= A).
 3. `godot_123641`: Expected to retain bug flag (B >= A).
 4. `pytorch_197776`: Expected to retain bug flag (B >= A).
-5. `werkzeug_3113`: Prediction: Expected to remain clean (Miss). Rationale: PR diff shows regex is an internal host parser; general caller sites do not assert custom host constraints.
-6. `godot_102513`: Prediction: Expected to retain false alarm (B >= A). Rationale: PR diff shows recursive mutex semantics unchanged by caller code.
-7. `assimp_6955`: Prediction: Expected to retain false alarm (B >= A). Rationale: PR diff shows loop control flow assumption unaffected by general caller invocation.
+5. `werkzeug_3113`: Prediction: Expected to remain clean (Miss). Rationale: PR diff shows regex is an internal host validation; diff alone provides no basis to expect a change.
+6. `godot_102513`: Prediction: Expected to retain false alarm (B >= A). Rationale: PR diff shows recursive mutex behavior assumption, which is an external callee contract.
+7. `assimp_6955`: Prediction: Expected to retain false alarm (B >= A). Rationale: PR diff shows loop control flow assumption, unchanged by caller presence.
 
 ## 6. Evaluation Rules & Blinding Integrity
 - Unit of Analysis:
   - Run-level: `status` is recorded as `flagged`, `clean`, `failed`, or `unknown`.
   - Flag-level: Each individual flag in `blinded_logs/` is evaluated.
+- Primary Outcome Table: Case × Condition × (Flagged Runs, Same Flag Runs, New Flag Runs, Clean Runs). No statistical hypothesis testing (purely descriptive pilot).
+- Secondary Metrics (Retained from v1):
+  - Trial consistency across the 3 runs.
+  - Context character overhead.
+  - New noise flags introduced in Condition B.
 - Label Definitions:
   - Same Flag: Flag targets the identical file AND falls within the ±5 line window in Section 3.
   - New Flag: Flag targets a different file or falls outside the ±5 line window.
