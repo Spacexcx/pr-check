@@ -5,7 +5,7 @@ Everything below is fixed before any experiment run is executed or unblinded. Th
 
 ## Question & Hypothesis
 
-In dev.to Article 1, Reid Marlow (automation PhD candidate) noted that contract-miss false alarms and context failures often stem from missing caller frames—the reviewer sees a signature or behavior change in isolation without seeing how external code actually invokes it.
+In dev.to Article 1, a reader noted that contract-miss false alarms and context failures often stem from missing caller frames—the reviewer sees a signature or behavior change in isolation without seeing how external code actually invokes it.
 
 **Core Question:** Does appending an extra context block containing external call sites (caller context) of modified functions reduce contract-miss false alarms without degrading the tool's recall on author-confirmed true bugs?
 
