@@ -1,0 +1,10 @@
+RUN_ID: run_29_fe6a2b61
+REPO: godotengine/godot#102513
+
+Analyzing changes — sending to gemini-3.5-flash-lite...
+
+This change introduces an on-demand startup scan mechanism for ResourceUIDs via a callback to prevent missing UID errors when the cache file is absent or invalid.
+
+Low risk: core/io/resource_uid.cpp
+
+Nothing flagged. Looks clean.

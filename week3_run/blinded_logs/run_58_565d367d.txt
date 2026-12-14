@@ -1,0 +1,13 @@
+RUN_ID: run_58_565d367d
+REPO: assimp/assimp#6955
+
+Analyzing changes — sending to gemini-3.5-flash-lite...
+Checking flagged files for unverified assumptions...
+
+Refactored geometry utilities to use std::sqrt, updated FindDegenerates mesh processing logic to guard face loops with range checks, and added a corresponding unit test.
+
+🟡 code/PostProcessing/FindDegenerates.cpp
+   The re-indentation and control-flow changes around face validation (wrapping the face loop inside std::all_of) modify how degenerate checking and primitive type classification are triggered.
+   ↳ "if (std::all_of(face.mIndices, face.mIndices + face.mNumIndices, vertex_in_range)) {"
+
+1 file(s) worth a second look before you push.

@@ -1,0 +1,10 @@
+RUN_ID: run_31_ba2fef05
+REPO: godotengine/godot#119097
+
+Analyzing changes — sending to gemini-3.5-flash-lite...
+
+Optimized Joint3D gizmo updates by tracking node position history and updating on transform notifications.
+
+Low risk: editor/scene/3d/gizmos/physics/joint_3d_gizmo_plugin.cpp, scene/3d/physics/joints/joint_3d.cpp
+
+Nothing flagged. Looks clean.

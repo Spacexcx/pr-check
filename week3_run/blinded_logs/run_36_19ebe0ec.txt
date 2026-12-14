@@ -1,0 +1,10 @@
+RUN_ID: run_36_19ebe0ec
+REPO: conan-io/conan#20415
+
+Analyzing changes — sending to gemini-3.5-flash-lite...
+
+Refactors backup sources cleaning behavior in cache clean command to support selective cleaning via pattern vs clearing all when no pattern/list is provided, along with corresponding tests and internal downloader cache adjustment.
+
+Low risk: conan/cli/commands/cache.py, conan/api/subapi/cache.py, conan/internal/rest/download_cache.py, test/integration/command/cache/test_cache_clean.py
+
+Nothing flagged. Looks clean.

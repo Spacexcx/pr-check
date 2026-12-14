@@ -1,0 +1,14 @@
+RUN_ID: run_57_1496352f
+REPO: pallets/werkzeug#3113
+
+Analyzing changes — sending to gemini-3.5-flash-lite...
+Checking flagged files for unverified assumptions...
+
+Adds strict regex character validation for request hosts, ignores Unix socket server addresses, and makes trusted_list optional.
+
+🟡 src/werkzeug/sansio/utils.py
+   Introduces strict regex-based host validation and modifies fallback logic for Unix sockets and empty trusted lists, which could cause regressions in how hosts are parsed or trusted.
+   ↳ "if _host_re.fullmatch(hostname) is None:"
+   ⚠ Assumes: re.fullmatch behavior and pattern definition of _host_re — verify before trusting this flag
+
+1 file(s) worth a second look before you push.

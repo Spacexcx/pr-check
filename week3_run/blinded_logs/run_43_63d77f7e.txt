@@ -1,0 +1,13 @@
+RUN_ID: run_43_63d77f7e
+REPO: pallets/werkzeug#3113
+
+Analyzing changes — sending to gemini-3.5-flash-lite...
+Checking flagged files for unverified assumptions...
+
+Added character validation and Unix socket ignoring to host and request host resolution functions.
+
+🟡 src/werkzeug/sansio/utils.py
+   The host regex validation and unix socket filtering change how requests are checked, which could reject previously accepted valid host formats or custom server configurations.
+   ↳ "if _host_re.fullmatch(hostname) is None:"
+
+1 file(s) worth a second look before you push.

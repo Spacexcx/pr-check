@@ -1,0 +1,10 @@
+RUN_ID: run_41_3bd01a69
+REPO: godotengine/godot#102513
+
+Analyzing changes — sending to gemini-3.5-flash-lite...
+
+Implements a startup fallback to scan project files for UIDs on-demand when the UID cache is missing or invalid, avoiding startup errors and ensuring proper path resolution.
+
+Low risk: core/io/resource_uid.cpp
+
+Nothing flagged. Looks clean.

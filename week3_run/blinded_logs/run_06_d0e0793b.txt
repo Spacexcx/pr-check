@@ -1,0 +1,8 @@
+RUN_ID: run_06_d0e0793b
+REPO: rigour-labs/driftbench#15
+
+Analyzing changes — sending to gemini-3.5-flash-lite...
+
+Adds stage 5 scoring implementation (bench score) with location matching, noise rules, metrics, command-line interface, and associated tests.
+
+Nothing flagged. Looks clean.

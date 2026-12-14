@@ -1,0 +1,294 @@
+=== CALLER CONTEXT: core/core_bind.cpp:1364 (matches 'start(') ===
+1334 | 	String func_name = t->target_callable.is_custom() ? t->target_callable.get_custom()->get_as_text() : String(t->target_callable.get_method());
+1335 | 	set_current_thread_safe_for_nodes(false);
+1336 | 	::Thread::set_name(func_name);
+1337 | 
+1338 | 	// To avoid a circular reference between the thread and the script which can possibly contain a reference
+1339 | 	// to the thread, we will do the call (keeping a reference up to that point) and then break chains with it.
+1340 | 	// When the call returns, we will reference the thread again if possible.
+1341 | 	ObjectID th_instance_id = t->get_instance_id();
+1342 | 	Callable target_callable = t->target_callable;
+1343 | 	t = Ref<Thread>();
+1344 | 
+1345 | 	Callable::CallError ce;
+1346 | 	Variant ret;
+1347 | 	target_callable.callp(nullptr, 0, ret, ce);
+1348 | 	// If script properly kept a reference to the thread, we should be able to re-reference it now
+1349 | 	// (well, or if the call failed, since we had to break chains anyway because the outcome isn't known upfront).
+1350 | 	t = Ref<Thread>(ObjectDB::get_instance(th_instance_id));
+1351 | 	if (t.is_valid()) {
+1352 | 		t->ret = ret;
+1353 | 		t->running.clear();
+1354 | 	} else {
+1355 | 		// We could print a warning here, but the Thread object will be eventually destroyed
+1356 | 		// noticing wait_to_finish() hasn't been called on it, and it will print a warning itself.
+1357 | 	}
+1358 | 
+1359 | 	if (ce.error != Callable::CallError::CALL_OK) {
+1360 | 		ERR_FAIL_MSG(vformat("Could not call function '%s' to start thread %d: %s.", func_name, t->get_id(), Variant::get_callable_error_text(t->target_callable, nullptr, 0, ce)));
+1361 | 	}
+1362 | }
+1363 | 
+1364 | Error Thread::start(const Callable &p_callable, Priority p_priority) {
+1365 | 	ERR_FAIL_COND_V_MSG(is_started(), ERR_ALREADY_IN_USE, "Thread already started.");
+1366 | 	ERR_FAIL_COND_V(!p_callable.is_valid(), ERR_INVALID_PARAMETER);
+1367 | 	ERR_FAIL_INDEX_V(p_priority, PRIORITY_MAX, ERR_INVALID_PARAMETER);
+1368 | 
+1369 | 	ret = Variant();
+1370 | 	target_callable = p_callable;
+1371 | 	running.set();
+1372 | 
+1373 | 	Ref<Thread> *ud = memnew(Ref<Thread>(this));
+1374 | 
+1375 | 	::Thread::Settings s;
+1376 | 	s.priority = (::Thread::Priority)p_priority;
+1377 | 	thread.start(_start_func, ud, s);
+1378 | 
+1379 | 	return OK;
+1380 | }
+1381 | 
+1382 | String Thread::get_id() const {
+1383 | 	return itos(thread.get_id());
+1384 | }
+1385 | 
+1386 | bool Thread::is_started() const {
+1387 | 	return thread.is_started();
+1388 | }
+1389 | 
+1390 | bool Thread::is_alive() const {
+1391 | 	return running.is_set();
+1392 | }
+1393 | 
+1394 | Variant Thread::wait_to_finish() {
+
+=== CALLER CONTEXT: core/core_bind.cpp:1377 (matches 'start(') ===
+1347 | 	target_callable.callp(nullptr, 0, ret, ce);
+1348 | 	// If script properly kept a reference to the thread, we should be able to re-reference it now
+1349 | 	// (well, or if the call failed, since we had to break chains anyway because the outcome isn't known upfront).
+1350 | 	t = Ref<Thread>(ObjectDB::get_instance(th_instance_id));
+1351 | 	if (t.is_valid()) {
+1352 | 		t->ret = ret;
+1353 | 		t->running.clear();
+1354 | 	} else {
+1355 | 		// We could print a warning here, but the Thread object will be eventually destroyed
+1356 | 		// noticing wait_to_finish() hasn't been called on it, and it will print a warning itself.
+1357 | 	}
+1358 | 
+1359 | 	if (ce.error != Callable::CallError::CALL_OK) {
+1360 | 		ERR_FAIL_MSG(vformat("Could not call function '%s' to start thread %d: %s.", func_name, t->get_id(), Variant::get_callable_error_text(t->target_callable, nullptr, 0, ce)));
+1361 | 	}
+1362 | }
+1363 | 
+1364 | Error Thread::start(const Callable &p_callable, Priority p_priority) {
+1365 | 	ERR_FAIL_COND_V_MSG(is_started(), ERR_ALREADY_IN_USE, "Thread already started.");
+1366 | 	ERR_FAIL_COND_V(!p_callable.is_valid(), ERR_INVALID_PARAMETER);
+1367 | 	ERR_FAIL_INDEX_V(p_priority, PRIORITY_MAX, ERR_INVALID_PARAMETER);
+1368 | 
+1369 | 	ret = Variant();
+1370 | 	target_callable = p_callable;
+1371 | 	running.set();
+1372 | 
+1373 | 	Ref<Thread> *ud = memnew(Ref<Thread>(this));
+1374 | 
+1375 | 	::Thread::Settings s;
+1376 | 	s.priority = (::Thread::Priority)p_priority;
+1377 | 	thread.start(_start_func, ud, s);
+1378 | 
+1379 | 	return OK;
+1380 | }
+1381 | 
+1382 | String Thread::get_id() const {
+1383 | 	return itos(thread.get_id());
+1384 | }
+1385 | 
+1386 | bool Thread::is_started() const {
+1387 | 	return thread.is_started();
+1388 | }
+1389 | 
+1390 | bool Thread::is_alive() const {
+1391 | 	return running.is_set();
+1392 | }
+1393 | 
+1394 | Variant Thread::wait_to_finish() {
+1395 | 	ERR_FAIL_COND_V_MSG(!is_started(), Variant(), "Thread must have been started to wait for its completion.");
+1396 | 	thread.wait_to_finish();
+1397 | 	Variant r = ret;
+1398 | 	target_callable = Callable();
+1399 | 
+1400 | 	return r;
+1401 | }
+1402 | 
+1403 | void Thread::set_thread_safety_checks_enabled(bool p_enabled) {
+1404 | 	ERR_FAIL_COND_MSG(::Thread::is_main_thread(), "This call is forbidden on the main thread.");
+1405 | 	set_current_thread_safe_for_nodes(!p_enabled);
+1406 | }
+1407 | 
+
+=== CALLER CONTEXT: core/core_bind.h:452 (matches 'start(') ===
+ 422 | #ifndef DISABLE_DEPRECATED
+ 423 | 	void _post_bind_compat_93605();
+ 424 | 	static void _bind_compatibility_methods();
+ 425 | #endif // DISABLE_DEPRECATED
+ 426 | 
+ 427 | public:
+ 428 | 	void wait();
+ 429 | 	bool try_wait();
+ 430 | 	void post(int p_count = 1);
+ 431 | };
+ 432 | 
+ 433 | class Thread : public RefCounted {
+ 434 | 	GDCLASS(Thread, RefCounted);
+ 435 | 
+ 436 | protected:
+ 437 | 	Variant ret;
+ 438 | 	SafeFlag running;
+ 439 | 	Callable target_callable;
+ 440 | 	::Thread thread;
+ 441 | 	static void _bind_methods();
+ 442 | 	static void _start_func(void *ud);
+ 443 | 
+ 444 | public:
+ 445 | 	enum Priority {
+ 446 | 		PRIORITY_LOW,
+ 447 | 		PRIORITY_NORMAL,
+ 448 | 		PRIORITY_HIGH,
+ 449 | 		PRIORITY_MAX
+ 450 | 	};
+ 451 | 
+ 452 | 	Error start(const Callable &p_callable, Priority p_priority = PRIORITY_NORMAL);
+ 453 | 	String get_id() const;
+ 454 | 	bool is_started() const;
+ 455 | 	bool is_alive() const;
+ 456 | 	Variant wait_to_finish();
+ 457 | 
+ 458 | 	static void set_thread_safety_checks_enabled(bool p_enabled);
+ 459 | };
+ 460 | 
+ 461 | namespace special {
+ 462 | 
+ 463 | class ClassDB : public Object {
+ 464 | 	GDCLASS(ClassDB, Object);
+ 465 | 
+ 466 | protected:
+ 467 | 	static void _bind_methods();
+ 468 | 
+ 469 | public:
+ 470 | 	enum APIType {
+ 471 | 		API_CORE,
+ 472 | 		API_EDITOR,
+ 473 | 		API_EXTENSION,
+ 474 | 		API_EDITOR_EXTENSION,
+ 475 | 		API_NONE,
+ 476 | 	};
+ 477 | 
+ 478 | 	PackedStringArray get_class_list() const;
+ 479 | 	PackedStringArray get_inheriters_from_class(const StringName &p_class) const;
+ 480 | 	StringName get_parent_class(const StringName &p_class) const;
+ 481 | 	bool class_exists(const StringName &p_class) const;
+ 482 | 	bool is_parent_class(const StringName &p_class, const StringName &p_inherits) const;
+
+=== CALLER CONTEXT: core/crypto/aes_context.cpp:33 (matches 'start(') ===
+   3 | /**************************************************************************/
+   4 | /*                         This file is part of:                          */
+   5 | /*                             GODOT ENGINE                               */
+   6 | /*                        https://godotengine.org                         */
+   7 | /**************************************************************************/
+   8 | /* Copyright (c) 2014-present Godot Engine contributors (see AUTHORS.md). */
+   9 | /* Copyright (c) 2007-2014 Juan Linietsky, Ariel Manzur.                  */
+  10 | /*                                                                        */
+  11 | /* Permission is hereby granted, free of charge, to any person obtaining  */
+  12 | /* a copy of this software and associated documentation files (the        */
+  13 | /* "Software"), to deal in the Software without restriction, including    */
+  14 | /* without limitation the rights to use, copy, modify, merge, publish,    */
+  15 | /* distribute, sublicense, and/or sell copies of the Software, and to     */
+  16 | /* permit persons to whom the Software is furnished to do so, subject to  */
+  17 | /* the following conditions:                                              */
+  18 | /*                                                                        */
+  19 | /* The above copyright notice and this permission notice shall be         */
+  20 | /* included in all copies or substantial portions of the Software.        */
+  21 | /*                                                                        */
+  22 | /* THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,        */
+  23 | /* EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF     */
+  24 | /* MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. */
+  25 | /* IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY   */
+  26 | /* CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,   */
+  27 | /* TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE      */
+  28 | /* SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                 */
+  29 | /**************************************************************************/
+  30 | 
+  31 | #include "core/crypto/aes_context.h"
+  32 | 
+  33 | Error AESContext::start(Mode p_mode, const PackedByteArray &p_key, const PackedByteArray &p_iv) {
+  34 | 	ERR_FAIL_COND_V_MSG(mode != MODE_MAX, ERR_ALREADY_IN_USE, "AESContext already started. Call 'finish' before starting a new one.");
+  35 | 	ERR_FAIL_COND_V_MSG(p_mode < 0 || p_mode >= MODE_MAX, ERR_INVALID_PARAMETER, "Invalid mode requested.");
+  36 | 	// Key check.
+  37 | 	int key_bits = p_key.size() << 3;
+  38 | 	ERR_FAIL_COND_V_MSG(key_bits != 128 && key_bits != 256, ERR_INVALID_PARAMETER, "AES key must be either 16 or 32 bytes");
+  39 | 	// Initialization vector.
+  40 | 	if (p_mode == MODE_CBC_ENCRYPT || p_mode == MODE_CBC_DECRYPT) {
+  41 | 		ERR_FAIL_COND_V_MSG(p_iv.size() != 16, ERR_INVALID_PARAMETER, "The initialization vector (IV) must be exactly 16 bytes.");
+  42 | 		iv.resize(0);
+  43 | 		iv.append_array(p_iv);
+  44 | 	}
+  45 | 	// Encryption/decryption key.
+  46 | 	if (p_mode == MODE_CBC_ENCRYPT || p_mode == MODE_ECB_ENCRYPT) {
+  47 | 		ctx.set_encode_key(p_key.ptr(), key_bits);
+  48 | 	} else {
+  49 | 		ctx.set_decode_key(p_key.ptr(), key_bits);
+  50 | 	}
+  51 | 	mode = p_mode;
+  52 | 	return OK;
+  53 | }
+  54 | 
+  55 | PackedByteArray AESContext::update(const PackedByteArray &p_src) {
+  56 | 	ERR_FAIL_COND_V_MSG(mode < 0 || mode >= MODE_MAX, PackedByteArray(), "AESContext not started. Call 'start' before calling 'update'.");
+  57 | 	int len = p_src.size();
+  58 | 	ERR_FAIL_COND_V_MSG(len % 16, PackedByteArray(), "The number of bytes to be encrypted must be multiple of 16. Add padding if needed");
+  59 | 	PackedByteArray out;
+  60 | 	out.resize(len);
+  61 | 	const uint8_t *src_ptr = p_src.ptr();
+  62 | 	uint8_t *out_ptr = out.ptrw();
+  63 | 	switch (mode) {
+
+=== CALLER CONTEXT: core/crypto/aes_context.h:58 (matches 'start(') ===
+  28 | /* SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                 */
+  29 | /**************************************************************************/
+  30 | 
+  31 | #ifndef AES_CONTEXT_H
+  32 | #define AES_CONTEXT_H
+  33 | 
+  34 | #include "core/crypto/crypto_core.h"
+  35 | #include "core/object/ref_counted.h"
+  36 | 
+  37 | class AESContext : public RefCounted {
+  38 | 	GDCLASS(AESContext, RefCounted);
+  39 | 
+  40 | public:
+  41 | 	enum Mode : int32_t {
+  42 | 		MODE_ECB_ENCRYPT,
+  43 | 		MODE_ECB_DECRYPT,
+  44 | 		MODE_CBC_ENCRYPT,
+  45 | 		MODE_CBC_DECRYPT,
+  46 | 		MODE_MAX
+  47 | 	};
+  48 | 
+  49 | private:
+  50 | 	Mode mode = MODE_MAX;
+  51 | 	CryptoCore::AESContext ctx;
+  52 | 	PackedByteArray iv;
+  53 | 
+  54 | protected:
+  55 | 	static void _bind_methods();
+  56 | 
+  57 | public:
+  58 | 	Error start(Mode p_mode, const PackedByteArray &p_key, const PackedByteArray &p_iv = PackedByteArray());
+  59 | 	PackedByteArray update(const PackedByteArray &p_src);
+  60 | 	PackedByteArray get_iv_state();
+  61 | 	void finish();
+  62 | 
+  63 | 	AESContext();
+  64 | };
+  65 | 
+  66 | VARIANT_ENUM_CAST(AESContext::Mode);
+  67 | 
+  68 | #endif // AES_CONTEXT_H

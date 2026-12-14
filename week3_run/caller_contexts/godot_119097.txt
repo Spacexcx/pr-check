@@ -1,0 +1,297 @@
+=== CALLER CONTEXT: core/io/resource_format_binary.cpp:1470 (matches 'get_state(') ===
+1440 | 	fw.unref();
+1441 | 
+1442 | 	Ref<DirAccess> da = DirAccess::create(DirAccess::ACCESS_RESOURCES);
+1443 | 	if (da->exists(p_path + ".depren")) {
+1444 | 		da->remove(p_path);
+1445 | 		da->rename(p_path + ".depren", p_path);
+1446 | 	}
+1447 | 	return OK;
+1448 | }
+1449 | 
+1450 | void ResourceFormatLoaderBinary::get_classes_used(const String &p_path, HashSet<StringName> *r_classes) {
+1451 | 	Ref<FileAccess> f = FileAccess::open(p_path, FileAccess::READ);
+1452 | 	ERR_FAIL_COND_MSG(f.is_null(), vformat("Cannot open file '%s'.", p_path));
+1453 | 
+1454 | 	ResourceLoaderBinary loader;
+1455 | 	loader.local_path = ProjectSettings::get_singleton()->localize_path(p_path);
+1456 | 	loader.res_path = loader.local_path;
+1457 | 	loader.get_classes_used(f, r_classes);
+1458 | 
+1459 | 	if (loader.type != "PackedScene") {
+1460 | 		return;
+1461 | 	}
+1462 | 
+1463 | 	// Fetch the nodes inside scene files.
+1464 | 
+1465 | 	// Reopening is necessary, or errors will occur.
+1466 | 	f->reopen(p_path, FileAccess::READ);
+1467 | 	loader.open(f);
+1468 | 	ERR_FAIL_COND(loader.load() != OK);
+1469 | 
+1470 | 	Ref<SceneState> state = Ref<PackedScene>(loader.get_resource())->get_state();
+1471 | 	for (int i = 0; i < state->get_node_count(); i++) {
+1472 | 		const StringName node_name = state->get_node_type(i);
+1473 | 		if (ClassDB::class_exists(node_name)) {
+1474 | 			r_classes->insert(node_name);
+1475 | 		}
+1476 | 
+1477 | 		// Fetch the values of properties in the node.
+1478 | 		for (int j = 0; j < state->get_node_property_count(i); j++) {
+1479 | 			const Variant var = state->get_node_property_value(i, j);
+1480 | 			if (var.get_type() != Variant::OBJECT) {
+1481 | 				continue;
+1482 | 			}
+1483 | 
+1484 | 			const Object *obj = var.get_validated_object();
+1485 | 			if (obj == nullptr) {
+1486 | 				continue;
+1487 | 			}
+1488 | 
+1489 | 			const StringName obj_name = obj->get_class_name();
+1490 | 			if (ClassDB::class_exists(obj_name)) {
+1491 | 				r_classes->insert(obj_name);
+1492 | 			}
+1493 | 		}
+1494 | 	}
+1495 | }
+1496 | 
+1497 | String ResourceFormatLoaderBinary::get_resource_type(const String &p_path) const {
+1498 | 	Ref<FileAccess> f = FileAccess::open(p_path, FileAccess::READ);
+1499 | 	if (f.is_null()) {
+1500 | 		return ""; //could not read
+
+=== CALLER CONTEXT: core/math/random_number_generator.h:49 (matches 'get_state(') ===
+  19 | /* The above copyright notice and this permission notice shall be         */
+  20 | /* included in all copies or substantial portions of the Software.        */
+  21 | /*                                                                        */
+  22 | /* THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,        */
+  23 | /* EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF     */
+  24 | /* MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. */
+  25 | /* IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY   */
+  26 | /* CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,   */
+  27 | /* TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE      */
+  28 | /* SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                 */
+  29 | /**************************************************************************/
+  30 | 
+  31 | #pragma once
+  32 | 
+  33 | #include "core/math/random_pcg.h"
+  34 | #include "core/object/ref_counted.h"
+  35 | 
+  36 | class RandomNumberGenerator : public RefCounted {
+  37 | 	GDCLASS(RandomNumberGenerator, RefCounted);
+  38 | 
+  39 | protected:
+  40 | 	RandomPCG randbase;
+  41 | 
+  42 | 	static void _bind_methods();
+  43 | 
+  44 | public:
+  45 | 	_FORCE_INLINE_ void set_seed(uint64_t p_seed) { randbase.seed(p_seed); }
+  46 | 	_FORCE_INLINE_ uint64_t get_seed() { return randbase.get_seed(); }
+  47 | 
+  48 | 	_FORCE_INLINE_ void set_state(uint64_t p_state) { randbase.set_state(p_state); }
+  49 | 	_FORCE_INLINE_ uint64_t get_state() const { return randbase.get_state(); }
+  50 | 
+  51 | 	_FORCE_INLINE_ void randomize() { randbase.randomize(); }
+  52 | 
+  53 | 	_FORCE_INLINE_ uint32_t randi() { return randbase.rand(); }
+  54 | 	_FORCE_INLINE_ real_t randf() { return randbase.randf(); }
+  55 | 	_FORCE_INLINE_ real_t randf_range(real_t p_from, real_t p_to) { return randbase.random(p_from, p_to); }
+  56 | 	_FORCE_INLINE_ real_t randfn(real_t p_mean = 0.0, real_t p_deviation = 1.0) { return randbase.randfn(p_mean, p_deviation); }
+  57 | 	_FORCE_INLINE_ int randi_range(int p_from, int p_to) { return randbase.random(p_from, p_to); }
+  58 | 
+  59 | 	_FORCE_INLINE_ int64_t rand_weighted(const Vector<float> &p_weights) { return randbase.rand_weighted(p_weights); }
+  60 | 
+  61 | 	RandomNumberGenerator() { randbase.randomize(); }
+  62 | };
+
+=== CALLER CONTEXT: core/math/random_pcg.h:72 (matches 'get_state(') ===
+  42 | #include <intrin.h>
+  43 | static int __bsr_clz32(uint32_t x) {
+  44 | 	unsigned long index;
+  45 | 	_BitScanReverse(&index, x);
+  46 | 	return 31 - index;
+  47 | }
+  48 | #define CLZ32(x) __bsr_clz32(x)
+  49 | #endif
+  50 | 
+  51 | template <typename T>
+  52 | class Vector;
+  53 | 
+  54 | class RandomPCG {
+  55 | 	pcg32_random_t pcg;
+  56 | 	uint64_t current_seed = 0; // The seed the current generator state started from.
+  57 | 	uint64_t current_inc = 0;
+  58 | 
+  59 | public:
+  60 | 	static const uint64_t DEFAULT_SEED = 12047754176567800795U;
+  61 | 	static const uint64_t DEFAULT_INC = PCG_DEFAULT_INC_64;
+  62 | 
+  63 | 	RandomPCG(uint64_t p_seed = DEFAULT_SEED, uint64_t p_inc = DEFAULT_INC);
+  64 | 
+  65 | 	_FORCE_INLINE_ void seed(uint64_t p_seed) {
+  66 | 		current_seed = p_seed;
+  67 | 		pcg32_srandom_r(&pcg, current_seed, current_inc);
+  68 | 	}
+  69 | 	_FORCE_INLINE_ uint64_t get_seed() { return current_seed; }
+  70 | 
+  71 | 	_FORCE_INLINE_ void set_state(uint64_t p_state) { pcg.state = p_state; }
+  72 | 	_FORCE_INLINE_ uint64_t get_state() const { return pcg.state; }
+  73 | 
+  74 | 	void randomize();
+  75 | 	_FORCE_INLINE_ uint32_t rand() {
+  76 | 		return pcg32_random_r(&pcg);
+  77 | 	}
+  78 | 	_FORCE_INLINE_ uint32_t rand(uint32_t bounds) {
+  79 | 		return pcg32_boundedrand_r(&pcg, bounds);
+  80 | 	}
+  81 | 
+  82 | 	int64_t rand_weighted(const Vector<float> &p_weights);
+  83 | 
+  84 | 	// Obtaining floating point numbers in [0, 1] range with "good enough" uniformity.
+  85 | 	// These functions sample the output of rand() as the fraction part of an infinite binary number,
+  86 | 	// with some tricks applied to reduce ops and branching:
+  87 | 	// 1. Instead of shifting to the first 1 and connecting random bits, we simply set the MSB and LSB to 1.
+  88 | 	//    Provided that the RNG is actually uniform bit by bit, this should have the exact same effect.
+  89 | 	// 2. In order to compensate for exponent info loss, we count zeros from another random number,
+  90 | 	//    and just add that to the initial offset.
+  91 | 	//    This has the same probability as counting and shifting an actual bit stream: 2^-n for n zeroes.
+  92 | 	// For all numbers above 2^-96 (2^-64 for floats), the functions should be uniform.
+  93 | 	// However, all numbers below that threshold are floored to 0.
+  94 | 	// The thresholds are chosen to minimize rand() calls while keeping the numbers within a totally subjective quality standard.
+  95 | 	// If clz or ldexp isn't available, fall back to bit truncation for performance, sacrificing uniformity.
+  96 | 	_FORCE_INLINE_ double randd() {
+  97 | #if defined(CLZ32)
+  98 | 		uint32_t proto_exp_offset = rand();
+  99 | 		if (unlikely(proto_exp_offset == 0)) {
+ 100 | 			return 0;
+ 101 | 		}
+ 102 | 		uint64_t significand = (((uint64_t)rand()) << 32) | rand() | 0x8000000000000001U;
+
+=== CALLER CONTEXT: core/object/class_db.cpp:164 (matches '_notification(') ===
+ 134 | 		PlaceholderExtensionInstance *self = (PlaceholderExtensionInstance *)p_instance;
+ 135 | 		const StringName &name = *(StringName *)p_name;
+ 136 | 		Variant *value = (Variant *)r_ret;
+ 137 | 
+ 138 | 		bool valid = false;
+ 139 | 		*value = self->get(name, valid);
+ 140 | 
+ 141 | 		return valid;
+ 142 | 	}
+ 143 | 
+ 144 | 	static const GDExtensionPropertyInfo *placeholder_instance_get_property_list(GDExtensionClassInstancePtr p_instance, uint32_t *r_count) {
+ 145 | 		*r_count = 0;
+ 146 | 		return nullptr;
+ 147 | 	}
+ 148 | 
+ 149 | 	static void placeholder_instance_free_property_list(GDExtensionClassInstancePtr p_instance, const GDExtensionPropertyInfo *p_list, uint32_t p_count) {
+ 150 | 	}
+ 151 | 
+ 152 | 	static GDExtensionBool placeholder_instance_property_can_revert(GDExtensionClassInstancePtr p_instance, GDExtensionConstStringNamePtr p_name) {
+ 153 | 		return false;
+ 154 | 	}
+ 155 | 
+ 156 | 	static GDExtensionBool placeholder_instance_property_get_revert(GDExtensionClassInstancePtr p_instance, GDExtensionConstStringNamePtr p_name, GDExtensionVariantPtr r_ret) {
+ 157 | 		return false;
+ 158 | 	}
+ 159 | 
+ 160 | 	static GDExtensionBool placeholder_instance_validate_property(GDExtensionClassInstancePtr p_instance, GDExtensionPropertyInfo *p_property) {
+ 161 | 		return false;
+ 162 | 	}
+ 163 | 
+ 164 | 	static void placeholder_instance_notification(GDExtensionClassInstancePtr p_instance, int32_t p_what, GDExtensionBool p_reversed) {
+ 165 | 	}
+ 166 | 
+ 167 | 	static void placeholder_instance_to_string(GDExtensionClassInstancePtr p_instance, GDExtensionBool *r_is_valid, GDExtensionStringPtr p_out) {
+ 168 | 		*r_is_valid = true;
+ 169 | 	}
+ 170 | 
+ 171 | 	static void placeholder_instance_reference(GDExtensionClassInstancePtr p_instance) {
+ 172 | 	}
+ 173 | 
+ 174 | 	static void placeholder_instance_unreference(GDExtensionClassInstancePtr p_instance) {
+ 175 | 	}
+ 176 | 
+ 177 | 	static uint64_t placeholder_instance_get_rid(GDExtensionClassInstancePtr p_instance) {
+ 178 | 		return 0;
+ 179 | 	}
+ 180 | 
+ 181 | 	static GDExtensionObjectPtr placeholder_class_create_instance(void *p_class_userdata, GDExtensionBool p_notify_postinitialize) {
+ 182 | 		ClassDB::ClassInfo *ti = (ClassDB::ClassInfo *)p_class_userdata;
+ 183 | 
+ 184 | 		// Find the closest native parent, that isn't a runtime class.
+ 185 | 		ClassDB::ClassInfo *native_parent = ti->inherits_ptr;
+ 186 | 		while (native_parent->gdextension || native_parent->is_runtime) {
+ 187 | 			native_parent = native_parent->inherits_ptr;
+ 188 | 		}
+ 189 | 		ERR_FAIL_NULL_V(native_parent->creation_func, nullptr);
+ 190 | 
+ 191 | 		// Construct a placeholder.
+ 192 | 		Object *obj = native_parent->creation_func(static_cast<bool>(p_notify_postinitialize));
+ 193 | 
+ 194 | 		// Classes descending from RefCounted are expected to be returned with a refcount of 1.
+
+=== CALLER CONTEXT: core/object/message_queue.cpp:76 (matches '_notification(') ===
+  46 | 	}
+  47 | #else
+  48 | #define LOCK_MUTEX \
+  49 | 	if (this != MessageQueue::thread_singleton) { \
+  50 | 		mutex.lock(); \
+  51 | 	}
+  52 | #endif
+  53 | 
+  54 | #define UNLOCK_MUTEX \
+  55 | 	if (this != MessageQueue::thread_singleton) { \
+  56 | 		mutex.unlock(); \
+  57 | 	}
+  58 | 
+  59 | void CallQueue::_add_page() {
+  60 | 	if (pages_used == page_bytes.size()) {
+  61 | 		pages.push_back(allocator->alloc());
+  62 | 		page_bytes.push_back(0);
+  63 | 	}
+  64 | 	page_bytes[pages_used] = 0;
+  65 | 	pages_used++;
+  66 | }
+  67 | 
+  68 | Error CallQueue::push_callp(ObjectID p_id, const StringName &p_method, const Variant **p_args, int p_argcount, bool p_show_error) {
+  69 | 	return push_callablep(Callable(p_id, p_method), p_args, p_argcount, p_show_error);
+  70 | }
+  71 | 
+  72 | Error CallQueue::push_callp(Object *p_object, const StringName &p_method, const Variant **p_args, int p_argcount, bool p_show_error) {
+  73 | 	return push_callp(p_object->get_instance_id(), p_method, p_args, p_argcount, p_show_error);
+  74 | }
+  75 | 
+  76 | Error CallQueue::push_notification(Object *p_object, int p_notification) {
+  77 | 	return push_notification(p_object->get_instance_id(), p_notification);
+  78 | }
+  79 | 
+  80 | Error CallQueue::push_set(Object *p_object, const StringName &p_prop, const Variant &p_value) {
+  81 | 	return push_set(p_object->get_instance_id(), p_prop, p_value);
+  82 | }
+  83 | 
+  84 | Error CallQueue::push_callablep(const Callable &p_callable, const Variant **p_args, int p_argcount, bool p_show_error) {
+  85 | 	uint32_t room_needed = sizeof(Message) + sizeof(Variant) * p_argcount;
+  86 | 
+  87 | 	ERR_FAIL_COND_V_MSG(room_needed > uint32_t(PAGE_SIZE_BYTES), ERR_INVALID_PARAMETER, "Message is too large to fit on a page (" + itos(PAGE_SIZE_BYTES) + " bytes), consider passing less arguments.");
+  88 | 
+  89 | 	LOCK_MUTEX;
+  90 | 
+  91 | 	_ensure_first_page();
+  92 | 
+  93 | 	if ((page_bytes[pages_used - 1] + room_needed) > uint32_t(PAGE_SIZE_BYTES)) {
+  94 | 		if (pages_used == max_pages) {
+  95 | 			fprintf(stderr, "Failed method: %s. Message queue out of memory. %s\n", String(p_callable).utf8().get_data(), error_text.utf8().get_data());
+  96 | 			statistics();
+  97 | 			UNLOCK_MUTEX;
+  98 | 			return ERR_OUT_OF_MEMORY;
+  99 | 		}
+ 100 | 		_add_page();
+ 101 | 	}
+ 102 | 
+ 103 | 	Page *page = pages[pages_used - 1];
+ 104 | 
+ 105 | 	uint8_t *buffer_end = &page->data[page_bytes[pages_used - 1]];
+ 106 | 

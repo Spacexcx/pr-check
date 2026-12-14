@@ -1,0 +1,14 @@
+RUN_ID: run_56_448c2707
+REPO: conan-io/conan#20415
+
+Analyzing changes — sending to gemini-3.5-flash-lite...
+Checking flagged files for unverified assumptions...
+
+Adds support to clean all backup sources when running cache clean without a pattern or package list, along with associated test coverage.
+
+🟡 conan/cli/commands/cache.py
+   Introduces custom logic for global backup source removal when no pattern or list is provided, but manually iterates and removes files outside standard API transaction boundaries.
+   ↳ "clean_all_backup_sources = args.backup_sources and not args.pattern and not args.list"
+   ⚠ Assumes: The standard API transaction boundaries are required for backup source removal and manual iteration violates them. — verify before trusting this flag
+
+1 file(s) worth a second look before you push.

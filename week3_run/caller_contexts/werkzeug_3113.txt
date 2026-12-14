@@ -1,0 +1,313 @@
+=== CALLER CONTEXT: src/werkzeug/routing/map.py:334 (matches 'get_host(') ===
+ 304 | 
+ 305 |         .. versionchanged:: 3.2
+ 306 |             ``subdomain_matching`` can be disabled.
+ 307 | 
+ 308 |         .. versionchanged:: 3.2
+ 309 |             ``server_name`` is ignored if ``host_matching`` is enabled.
+ 310 | 
+ 311 |         .. versionchanged:: 3.2
+ 312 |             If the ``environ`` argument is a ``Request``, access ``request.host``
+ 313 |             to validate``request.trusted_hosts``.
+ 314 | 
+ 315 |         .. versionchanged:: 1.0.0
+ 316 |             If ``server_name`` specifies port 443, it will match if the scheme
+ 317 |             is ``https`` and ``Host`` does not specify a port.
+ 318 | 
+ 319 |         .. versionchanged:: 1.0
+ 320 |             A warning is shown when ``server_name`` is not a suffix of ``Host``.
+ 321 | 
+ 322 |         .. versionchanged:: 0.8
+ 323 |             ``"<invalid>"`` is used as the subdomain if ``server_name`` is not a
+ 324 |             suffix of ``Host``, rather than raising ``ValueError``.
+ 325 | 
+ 326 |         .. versionchanged:: 0.5
+ 327 |             Removed the ``calculate_subdomain`` parameter which was not used.
+ 328 |         """
+ 329 |         if isinstance(environ, Request):
+ 330 |             # accessing request.host triggers trusted_hosts validation
+ 331 |             wsgi_server_name = environ.host.lower()
+ 332 |             env = environ.environ
+ 333 |         else:
+ 334 |             wsgi_server_name = get_host(environ).lower()
+ 335 |             env = environ
+ 336 | 
+ 337 |         scheme = env["wsgi.url_scheme"]
+ 338 |         upgrade = any(
+ 339 |             v.strip() == "upgrade"
+ 340 |             for v in env.get("HTTP_CONNECTION", "").lower().split(",")
+ 341 |         )
+ 342 | 
+ 343 |         if upgrade and env.get("HTTP_UPGRADE", "").lower() == "websocket":
+ 344 |             scheme = "wss" if scheme == "https" else "ws"
+ 345 | 
+ 346 |         if server_name is None or self.host_matching:
+ 347 |             server_name = wsgi_server_name
+ 348 |         else:
+ 349 |             server_name = server_name.lower()
+ 350 | 
+ 351 |             # strip standard port to match get_host()
+ 352 |             if scheme in {"http", "ws"} and server_name.endswith(":80"):
+ 353 |                 server_name = server_name[:-3]
+ 354 |             elif scheme in {"https", "wss"} and server_name.endswith(":443"):
+ 355 |                 server_name = server_name[:-4]
+ 356 | 
+ 357 |         if subdomain is None and self.subdomain_matching:
+ 358 |             cur_server_name = wsgi_server_name.split(".")
+ 359 |             real_server_name = server_name.split(".")
+ 360 |             offset = -len(real_server_name)
+ 361 | 
+ 362 |             if cur_server_name[offset:] != real_server_name:
+ 363 |                 # Host does not have server_name as a suffix. This can happen if
+ 364 |                 # the server was accessed by IP, or other names point to it in
+
+=== CALLER CONTEXT: src/werkzeug/routing/map.py:351 (matches 'get_host(') ===
+ 321 | 
+ 322 |         .. versionchanged:: 0.8
+ 323 |             ``"<invalid>"`` is used as the subdomain if ``server_name`` is not a
+ 324 |             suffix of ``Host``, rather than raising ``ValueError``.
+ 325 | 
+ 326 |         .. versionchanged:: 0.5
+ 327 |             Removed the ``calculate_subdomain`` parameter which was not used.
+ 328 |         """
+ 329 |         if isinstance(environ, Request):
+ 330 |             # accessing request.host triggers trusted_hosts validation
+ 331 |             wsgi_server_name = environ.host.lower()
+ 332 |             env = environ.environ
+ 333 |         else:
+ 334 |             wsgi_server_name = get_host(environ).lower()
+ 335 |             env = environ
+ 336 | 
+ 337 |         scheme = env["wsgi.url_scheme"]
+ 338 |         upgrade = any(
+ 339 |             v.strip() == "upgrade"
+ 340 |             for v in env.get("HTTP_CONNECTION", "").lower().split(",")
+ 341 |         )
+ 342 | 
+ 343 |         if upgrade and env.get("HTTP_UPGRADE", "").lower() == "websocket":
+ 344 |             scheme = "wss" if scheme == "https" else "ws"
+ 345 | 
+ 346 |         if server_name is None or self.host_matching:
+ 347 |             server_name = wsgi_server_name
+ 348 |         else:
+ 349 |             server_name = server_name.lower()
+ 350 | 
+ 351 |             # strip standard port to match get_host()
+ 352 |             if scheme in {"http", "ws"} and server_name.endswith(":80"):
+ 353 |                 server_name = server_name[:-3]
+ 354 |             elif scheme in {"https", "wss"} and server_name.endswith(":443"):
+ 355 |                 server_name = server_name[:-4]
+ 356 | 
+ 357 |         if subdomain is None and self.subdomain_matching:
+ 358 |             cur_server_name = wsgi_server_name.split(".")
+ 359 |             real_server_name = server_name.split(".")
+ 360 |             offset = -len(real_server_name)
+ 361 | 
+ 362 |             if cur_server_name[offset:] != real_server_name:
+ 363 |                 # Host does not have server_name as a suffix. This can happen if
+ 364 |                 # the server was accessed by IP, or other names point to it in
+ 365 |                 # DNS. bind will use default_subdomain.
+ 366 |                 warnings.warn(
+ 367 |                     "Couldn't determine current subdomain, but subdomain"
+ 368 |                     " matching is enabled. Using configured default"
+ 369 |                     f" {self.default_subdomain!r}.\n"
+ 370 |                     f"Current server name {wsgi_server_name!r} isn't under"
+ 371 |                     f" configured server name {server_name!r}.",
+ 372 |                     stacklevel=2,
+ 373 |                 )
+ 374 |             else:
+ 375 |                 # Remove server_name as a suffix from Host to get the subdomain.
+ 376 |                 subdomain = ".".join(cur_server_name[:offset])
+ 377 | 
+ 378 |         return self.bind(
+ 379 |             url_scheme=scheme,
+ 380 |             subdomain=subdomain,
+ 381 |             server_name=server_name,
+
+=== CALLER CONTEXT: src/werkzeug/routing/map.py:737 (matches 'get_host(') ===
+ 707 |     def test(self, path_info: str | None = None, method: str | None = None) -> bool:
+ 708 |         """Test if a rule would match.  Works like `match` but returns `True`
+ 709 |         if the URL matches, or `False` if it does not exist.
+ 710 | 
+ 711 |         :param path_info: the path info to use for matching.  Overrides the
+ 712 |                           path info specified on binding.
+ 713 |         :param method: the HTTP method used for matching.  Overrides the
+ 714 |                        method specified on binding.
+ 715 |         """
+ 716 |         try:
+ 717 |             self.match(path_info, method)
+ 718 |         except RequestRedirect:
+ 719 |             pass
+ 720 |         except HTTPException:
+ 721 |             return False
+ 722 |         return True
+ 723 | 
+ 724 |     def allowed_methods(self, path_info: str | None = None) -> t.Iterable[str]:
+ 725 |         """Returns the valid methods that match for a given path.
+ 726 | 
+ 727 |         .. versionadded:: 0.7
+ 728 |         """
+ 729 |         try:
+ 730 |             self.match(path_info, method="--")
+ 731 |         except MethodNotAllowed as e:
+ 732 |             return e.valid_methods  # type: ignore
+ 733 |         except HTTPException:
+ 734 |             pass
+ 735 |         return []
+ 736 | 
+ 737 |     def get_host(self, domain_part: str | None) -> str:
+ 738 |         """Figures out the full host name for the given domain part.  The
+ 739 |         domain part is a subdomain in case host matching is disabled or
+ 740 |         a full host name.
+ 741 |         """
+ 742 |         if self.map.host_matching:
+ 743 |             if domain_part is None:
+ 744 |                 return self.server_name
+ 745 | 
+ 746 |             return domain_part
+ 747 | 
+ 748 |         if domain_part is None:
+ 749 |             subdomain = self.subdomain
+ 750 |         else:
+ 751 |             subdomain = domain_part
+ 752 | 
+ 753 |         if subdomain:
+ 754 |             return f"{subdomain}.{self.server_name}"
+ 755 |         else:
+ 756 |             return self.server_name
+ 757 | 
+ 758 |     def get_default_redirect(
+ 759 |         self,
+ 760 |         rule: Rule,
+ 761 |         method: str,
+ 762 |         values: t.MutableMapping[str, t.Any],
+ 763 |         query_args: t.Mapping[str, t.Any] | str,
+ 764 |     ) -> str | None:
+ 765 |         """A helper that returns the URL to redirect to if it finds one.
+ 766 |         This is used for default redirecting only.
+ 767 | 
+
+=== CALLER CONTEXT: src/werkzeug/routing/map.py:807 (matches 'get_host(') ===
+ 777 |             if r.provides_defaults_for(rule) and r.suitable_for(values, method):
+ 778 |                 values.update(r.defaults)  # type: ignore
+ 779 |                 domain_part, path = r.build(values)  # type: ignore
+ 780 |                 return self.make_redirect_url(path, query_args, domain_part=domain_part)
+ 781 |         return None
+ 782 | 
+ 783 |     def encode_query_args(self, query_args: t.Mapping[str, t.Any] | str) -> str:
+ 784 |         if not isinstance(query_args, str):
+ 785 |             return _urlencode(query_args)
+ 786 |         return query_args
+ 787 | 
+ 788 |     def make_redirect_url(
+ 789 |         self,
+ 790 |         path_info: str,
+ 791 |         query_args: t.Mapping[str, t.Any] | str | None = None,
+ 792 |         domain_part: str | None = None,
+ 793 |     ) -> str:
+ 794 |         """Creates a redirect URL.
+ 795 | 
+ 796 |         :internal:
+ 797 |         """
+ 798 |         if query_args is None:
+ 799 |             query_args = self.query_args
+ 800 | 
+ 801 |         if query_args:
+ 802 |             query_str = self.encode_query_args(query_args)
+ 803 |         else:
+ 804 |             query_str = None
+ 805 | 
+ 806 |         scheme = self.url_scheme or "http"
+ 807 |         host = self.get_host(domain_part)
+ 808 |         path = "/".join((self.script_name.strip("/"), path_info.lstrip("/")))
+ 809 |         return urlunsplit((scheme, host, path, query_str, None))
+ 810 | 
+ 811 |     def make_alias_redirect_url(
+ 812 |         self,
+ 813 |         path: str,
+ 814 |         endpoint: t.Any,
+ 815 |         values: t.Mapping[str, t.Any],
+ 816 |         method: str,
+ 817 |         query_args: t.Mapping[str, t.Any] | str,
+ 818 |     ) -> str:
+ 819 |         """Internally called to make an alias redirect URL."""
+ 820 |         url = self.build(
+ 821 |             endpoint, values, method, append_unknown=False, force_external=True
+ 822 |         )
+ 823 |         if query_args:
+ 824 |             url += f"?{self.encode_query_args(query_args)}"
+ 825 |         assert url != path, "detected invalid alias setting. No canonical URL found"
+ 826 |         return url
+ 827 | 
+ 828 |     def _partial_build(
+ 829 |         self,
+ 830 |         endpoint: t.Any,
+ 831 |         values: t.Mapping[str, t.Any],
+ 832 |         method: str | None,
+ 833 |         append_unknown: bool,
+ 834 |     ) -> tuple[str, str, bool] | None:
+ 835 |         """Helper for :meth:`build`.  Returns subdomain and path for the
+ 836 |         rule that accepts this endpoint, values and method.
+ 837 | 
+
+=== CALLER CONTEXT: src/werkzeug/routing/map.py:945 (matches 'get_host(') ===
+ 915 |         :param append_unknown: Convert values that don't match any rule parts
+ 916 |             to a query string. Disable to ignore such values.
+ 917 |         :param url_scheme: Scheme to use for absolute URLs. Defaults to
+ 918 |             :attr:`url_scheme`.
+ 919 | 
+ 920 |         .. versionchanged:: 2.0
+ 921 |             Added the ``url_scheme`` parameter.
+ 922 | 
+ 923 |         .. versionadded:: 0.6
+ 924 |            Added the ``append_unknown`` parameter.
+ 925 |         """
+ 926 |         self.map.update()
+ 927 | 
+ 928 |         if values:
+ 929 |             if isinstance(values, MultiDict):
+ 930 |                 values = {
+ 931 |                     k: (v[0] if len(v) == 1 else v)
+ 932 |                     for k, v in dict.items(values)
+ 933 |                     if len(v) != 0
+ 934 |                 }
+ 935 |             else:  # plain dict
+ 936 |                 values = {k: v for k, v in values.items() if v is not None}
+ 937 |         else:
+ 938 |             values = {}
+ 939 | 
+ 940 |         rv = self._partial_build(endpoint, values, method, append_unknown)
+ 941 |         if rv is None:
+ 942 |             raise BuildError(endpoint, values, method, self)
+ 943 | 
+ 944 |         domain_part, path, websocket = rv
+ 945 |         host = self.get_host(domain_part)
+ 946 | 
+ 947 |         if url_scheme is None:
+ 948 |             url_scheme = self.url_scheme
+ 949 | 
+ 950 |         # Always build WebSocket routes with the scheme (browsers
+ 951 |         # require full URLs). If bound to a WebSocket, ensure that HTTP
+ 952 |         # routes are built with an HTTP scheme.
+ 953 |         secure = url_scheme in {"https", "wss"}
+ 954 | 
+ 955 |         if websocket:
+ 956 |             force_external = True
+ 957 |             url_scheme = "wss" if secure else "ws"
+ 958 |         elif url_scheme:
+ 959 |             url_scheme = "https" if secure else "http"
+ 960 | 
+ 961 |         # Return a plain path if neither host or subdomain matching is enabled,
+ 962 |         # or if they are enabled and the current host matches.
+ 963 |         if (
+ 964 |             not force_external
+ 965 |             and (self.map.subdomain_matching or self.map.host_matching)
+ 966 |             and (
+ 967 |                 (self.map.subdomain_matching and domain_part == self.subdomain)
+ 968 |                 or (self.map.host_matching and host == self.server_name)
+ 969 |             )
+ 970 |         ):
+ 971 |             return f"{self.script_name.rstrip('/')}/{path.lstrip('/')}"
+ 972 | 
+ 973 |         scheme = f"{url_scheme}:" if url_scheme else ""
+ 974 |         return f"{scheme}//{host}{self.script_name[:-1]}/{path.lstrip('/')}"

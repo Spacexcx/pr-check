@@ -1,0 +1,10 @@
+RUN_ID: run_50_75b2a89a
+REPO: conan-io/conan#20415
+
+Analyzing changes — sending to gemini-3.5-flash-lite...
+
+Adds support to clean all backup sources when running cache clean without specifying a pattern or list.
+
+Low risk: conan/cli/commands/cache.py, conan/internal/rest/download_cache.py
+
+Nothing flagged. Looks clean.

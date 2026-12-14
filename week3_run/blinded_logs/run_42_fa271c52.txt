@@ -1,0 +1,8 @@
+RUN_ID: run_42_fa271c52
+REPO: pallets/werkzeug#3113
+
+Analyzing changes — sending to gemini-3.5-flash-lite...
+
+Added character validation and Unix socket ignoring to host extraction functions across sansio and wsgi utils.
+
+Nothing flagged. Looks clean.

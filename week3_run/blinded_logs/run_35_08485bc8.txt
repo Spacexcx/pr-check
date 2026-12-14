@@ -1,0 +1,16 @@
+RUN_ID: run_35_08485bc8
+REPO: assimp/assimp#6955
+
+Analyzing changes — sending to gemini-3.5-flash-lite...
+Checking flagged files for unverified assumptions...
+
+Refactored math functions to use std::sqrt, re-ordered range-checks in degenerate face processing, and added a corresponding unit test.
+
+🟡 code/PostProcessing/FindDegenerates.cpp
+   Restructuring the face-processing loop control flow changes how bounds checking and face skipping interact when vertex indices are out of range.
+   ↳ "if (std::all_of(face.mIndices, face.mIndices + face.mNumIndices, vertex_in_range)) {"
+   ⚠ Assumes: std::all_of evaluates the predicate for all elements regardless of prior values, whereas early-exit logic might skip subsequent checks. — verify before trusting this flag
+
+Low risk: code/Geometry/GeometryUtils.cpp, test/unit/utFindDegenerates.cpp
+
+1 file(s) worth a second look before you push.

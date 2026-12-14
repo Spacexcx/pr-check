@@ -1,0 +1,118 @@
+=== CALLER CONTEXT: code/Geometry/GeometryUtils.h:62 (matches 'distance3D(') ===
+  32 | SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+  33 | LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+  34 | DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+  35 | THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+  36 | (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+  37 | OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+  38 | 
+  39 | ----------------------------------------------------------------------
+  40 | */
+  41 | 
+  42 | #include <assimp/types.h>
+  43 | #include <assimp/mesh.h>
+  44 | 
+  45 | namespace Assimp {
+  46 | 
+  47 | // ---------------------------------------------------------------------------
+  48 | /// @brief This helper class supports some basic geometry algorithms.
+  49 | // ---------------------------------------------------------------------------
+  50 | class ASSIMP_API GeometryUtils {
+  51 | public:
+  52 |     /// @brief Will calculate the area of a triangle.
+  53 |     /// @param a  The first vertex of the triangle.
+  54 |     /// @param b  The first vertex of the triangle.
+  55 |     /// @param c  The first vertex of the triangle.
+  56 |     static ai_real heron( ai_real a, ai_real b, ai_real c );
+  57 | 
+  58 |     /// @brief Will compute the distance between 2 3D-vectors
+  59 |     /// @param vA  Vector a.
+  60 |     /// @param vB  Vector b.
+  61 |     /// @return The distance.
+  62 |     static ai_real distance3D( const aiVector3D &vA, const aiVector3D &vB );
+  63 | 
+  64 |     /// @brief Will calculate the area of a triangle described by a aiFace.
+  65 |     /// @param face   The face
+  66 |     /// @param mesh   The mesh containing the face
+  67 |     /// @return The area.
+  68 |     static ai_real calculateAreaOfTriangle( const aiFace& face, aiMesh* mesh );
+  69 | 
+  70 |     /// @brief Will calculate the intersection between a ray and a plane
+  71 |     /// @param ray          The ray to test for
+  72 |     /// @param planePos     A point on the plane
+  73 |     /// @param planeNormal  The plane normal to describe its orientation
+  74 |     /// @param pos          The position of the intersection.
+  75 |     /// @return true is an intersection was detected, false if not.
+  76 |     static bool PlaneIntersect(const aiRay& ray, const aiVector3D& planePos, const aiVector3D& planeNormal, aiVector3D& pos);
+  77 | 
+  78 |     /// @brief Will normalize an array of vectors.
+  79 |     /// @param vectorArrayIn    The incoming arra of vectors.
+  80 |     /// @param vectorArrayOut   The normalized vectors.
+  81 |     /// @param numVectors       The array size.
+  82 |     static void normalizeVectorArray(aiVector3D *vectorArrayIn, aiVector3D *vectorArrayOut, size_t numVectors);
+  83 | };
+  84 | 
+  85 | } // namespace Assimp
+
+=== CALLER CONTEXT: code/PostProcessing/FindDegenerates.h:78 (matches 'ExecuteOnMesh(') ===
+  48 | 
+  49 | #include <assimp/mesh.h>
+  50 | 
+  51 | class FindDegeneratesProcessTest;
+  52 | namespace Assimp {
+  53 | 
+  54 | 
+  55 | // ---------------------------------------------------------------------------
+  56 | /** FindDegeneratesProcess: Searches a mesh for degenerated triangles.
+  57 | */
+  58 | class ASSIMP_API FindDegeneratesProcess : public BaseProcess {
+  59 | public:
+  60 |     FindDegeneratesProcess();
+  61 |     ~FindDegeneratesProcess() override = default;
+  62 | 
+  63 |     // -------------------------------------------------------------------
+  64 |     // Check whether step is active
+  65 |     bool IsActive( unsigned int pFlags) const override;
+  66 | 
+  67 |     // -------------------------------------------------------------------
+  68 |     // Execute step on a given scene
+  69 |     void Execute( aiScene* pScene) override;
+  70 | 
+  71 |     // -------------------------------------------------------------------
+  72 |     // Setup import settings
+  73 |     void SetupProperties(const Importer* pImp) override;
+  74 | 
+  75 |     // -------------------------------------------------------------------
+  76 |     // Execute step on a given mesh
+  77 |     ///@returns true if the current mesh should be deleted, false otherwise
+  78 |     bool ExecuteOnMesh( aiMesh* mesh);
+  79 | 
+  80 |     // -------------------------------------------------------------------
+  81 |     /// @brief Enable the instant removal of degenerated primitives
+  82 |     /// @param enabled  true for enabled.
+  83 |     void EnableInstantRemoval(bool enabled);
+  84 | 
+  85 |     // -------------------------------------------------------------------
+  86 |     /// @brief Check whether instant removal is currently enabled
+  87 |     /// @return The instant removal state.
+  88 |     bool IsInstantRemoval() const;
+  89 | 
+  90 |     // -------------------------------------------------------------------
+  91 |     /// @brief Enable the area check for triangles.
+  92 |     /// @param enabled  true for enabled.
+  93 |     void EnableAreaCheck( bool enabled );
+  94 | 
+  95 |     // -------------------------------------------------------------------
+  96 |     /// @brief Check whether the area check is enabled.
+  97 |     /// @return The area check state.
+  98 |     bool isAreaCheckEnabled() const;
+  99 | 
+ 100 | private:
+ 101 |     //! Configuration option: remove degenerates faces immediately
+ 102 |     bool mConfigRemoveDegenerates;
+ 103 |     //! Configuration option: check for area
+ 104 |     bool mConfigCheckAreaOfTriangle;
+ 105 | };
+ 106 | 
+ 107 | inline void FindDegeneratesProcess::EnableInstantRemoval(bool enabled) {
+ 108 |     mConfigRemoveDegenerates = enabled;

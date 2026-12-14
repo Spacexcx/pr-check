@@ -1,0 +1,298 @@
+=== CALLER CONTEXT: torch/_dynamo/tensor_version_op.py:57 (matches 'has_side_effect(') ===
+  27 | 
+  28 | 
+  29 | _tensor_version = _make_prim(
+  30 |     schema="_tensor_version(Tensor self) -> SymInt",
+  31 |     return_type=RETURN_TYPE.NEW,
+  32 |     meta=torch.ops.aten._version.default,
+  33 |     impl_aten=torch.ops.aten._version.default,
+  34 |     doc="Traceable unbacked SymInt version of torch.Tensor._version",
+  35 | )
+  36 | 
+  37 | 
+  38 | @_tensor_version.py_impl(FakeTensorMode)  # type: ignore[misc]
+  39 | def _tensor_version_fake(fake_mode: FakeTensorMode, self_tensor: Any) -> SymInt:
+  40 |     """
+  41 |     The initial dynamo capture of _tensor_version + _unsafe_set_version_counter turns the
+  42 |     `._version` into an unbacked SymInt so that we don't need to specialize on the `._version`
+  43 |     of input tensors to the graph.
+  44 |     """
+  45 |     if fake_mode.shape_env is None:
+  46 |         raise AssertionError("fake_mode.shape_env must not be None")
+  47 |     return fake_mode.shape_env.create_unbacked_symint()
+  48 | 
+  49 | 
+  50 | _unsafe_set_version_counter = _make_prim(
+  51 |     schema="_unsafe_set_version_counter(Tensor[] tensors, SymInt[] versions) -> ()",
+  52 |     return_type=RETURN_TYPE.NEW,
+  53 |     meta=lambda self, version: None,
+  54 |     impl_aten=torch._C._autograd._unsafe_set_version_counter,
+  55 |     doc="Traceable+SymInt version of torch._C._autograd._unsafe_set_version_counter",
+  56 | )
+  57 | torch.fx.node.has_side_effect(_unsafe_set_version_counter)
+  58 | 
+  59 | 
+  60 | @_tensor_version.py_impl(FunctionalTensorMode)  # type: ignore[misc]
+  61 | def _tensor_version_functional(mode: FunctionalTensorMode, self: Any) -> int:
+  62 |     return self._version
+  63 | 
+  64 | 
+  65 | @_unsafe_set_version_counter.py_impl(FunctionalTensorMode)  # type: ignore[misc]
+  66 | def _unsafe_set_version_counter_functional(
+  67 |     ctx: AbstractContextManager[Any],
+  68 |     tensors: tuple[torch.Tensor, ...],
+  69 |     versions: tuple[int, ...],
+  70 | ) -> None:
+  71 |     torch._C._autograd._unsafe_set_version_counter(tensors, versions)
+
+=== CALLER CONTEXT: torch/_dynamo/variables/builder.py:1627 (matches 'CUDAMemPoolVariable(') ===
+1597 |             self.install_guards(GuardBuilder.TYPE_MATCH)
+1598 |             return TorchHigherOrderOperatorVariable.make(value, source=self.source)
+1599 |         elif isinstance(value, torch.cuda.StreamContext):
+1600 |             self.install_guards(GuardBuilder.ID_MATCH)
+1601 |             stream_source = AttrSource(self.source, "stream")
+1602 |             stream_var = VariableBuilder(self.tx, stream_source)(value.stream)
+1603 |             # type: ignore[arg-type]
+1604 |             return StreamContextVariable.create(self.tx, stream_var)
+1605 |         elif isinstance(value, torch.Stream):
+1606 |             self.install_guards(GuardBuilder.TYPE_MATCH)
+1607 |             if isinstance(self.source, CurrentStreamSource):
+1608 |                 # Reuse the index pre-allocated in SymbolicStreamState.__init__
+1609 |                 index = CURRENT_STREAM_INDEX
+1610 |             else:
+1611 |                 index = register_user_object(value, self.source)
+1612 |             stream_proxy = self.tx.output.create_proxy(
+1613 |                 "call_function", get_external_object_by_index, (index,), {}
+1614 |             )
+1615 |             set_example_value(stream_proxy.node, value)
+1616 |             var = StreamVariable(
+1617 |                 stream_proxy, value, source=self.source, user_object_index=index
+1618 |             )
+1619 |             return self.tx.output.side_effects.track_object_existing(value, var)
+1620 |         elif isinstance(value, torch.cuda.MemPool):
+1621 |             self.install_guards(GuardBuilder.TYPE_MATCH)
+1622 |             index = register_user_object(value, self.source)
+1623 |             mempool_proxy = self.tx.output.create_proxy(
+1624 |                 "call_function", get_external_object_by_index, (index,), {}
+1625 |             )
+1626 |             set_example_value(mempool_proxy.node, value)
+1627 |             var = CUDAMemPoolVariable(
+1628 |                 mempool_proxy, value, source=self.source, user_object_index=index
+1629 |             )
+1630 |             return self.tx.output.side_effects.track_object_existing(value, var)
+1631 |         elif isinstance(value, (torch._C._SDPAParams)):
+1632 |             self.install_guards(GuardBuilder.TYPE_MATCH)
+1633 |             return SDPAParamsVariable.create(self.tx, value, self.source)
+1634 |         elif isinstance(value, torch._functorch.pyfunctorch.FuncTorchInterpreter):
+1635 |             self.install_guards(GuardBuilder.ID_MATCH)
+1636 |             return FuncTorchInterpreterVariable(value)
+1637 |         elif isinstance(value, torch.Event):
+1638 |             self.install_guards(GuardBuilder.TYPE_MATCH)
+1639 |             index = register_user_object(value, self.source)
+1640 |             event_proxy = self.tx.output.create_proxy(
+1641 |                 "call_function",
+1642 |                 get_external_object_by_index,
+1643 |                 (index,),
+1644 |                 {},
+1645 |             )
+1646 |             set_example_value(event_proxy.node, value)
+1647 |             return EventVariable(
+1648 |                 event_proxy,
+1649 |                 value,
+1650 |                 index,
+1651 |                 source=self.source,
+1652 |             )
+1653 |         elif (
+1654 |             istype(value, contextlib.nullcontext)
+1655 |             and inspect.getattr_static(value, "enter_result", None) is None
+1656 |         ):
+1657 |             self.install_guards(GuardBuilder.TYPE_MATCH)
+
+=== CALLER CONTEXT: torch/_dynamo/variables/streams.py:110 (matches 'has_side_effect(') ===
+  80 |             f"Fork/join stream expected a stream object at index {index}"
+  81 |         )
+  82 |     return stream
+  83 | 
+  84 | 
+  85 | def _get_event_by_index(index: int) -> torch.Event:
+  86 |     event = get_external_object_by_index(index)
+  87 |     if not isinstance(event, torch.Event):
+  88 |         raise AssertionError(
+  89 |             f"Record/wait event expected an event object at index {index}"
+  90 |         )
+  91 |     return event
+  92 | 
+  93 | 
+  94 | @custom_op("streams::fork", mutates_args=())
+  95 | def fork_stream(
+  96 |     from_index: int,  # kept to make stream transitions clearer
+  97 |     to_index: int,
+  98 | ) -> None:
+  99 |     torch.accelerator.set_stream(_get_stream_by_index(to_index))
+ 100 | 
+ 101 | 
+ 102 | @fork_stream.register_fake
+ 103 | def _(
+ 104 |     from_index: int,  # kept to make stream transitions clearer
+ 105 |     to_index: int,
+ 106 | ) -> None:
+ 107 |     pass
+ 108 | 
+ 109 | 
+ 110 | has_side_effect(torch.ops.streams.fork.default)
+ 111 | 
+ 112 | 
+ 113 | @custom_op("streams::join", mutates_args=())
+ 114 | def join_stream(from_index: int, to_index: int) -> None:
+ 115 |     torch.accelerator.set_stream(_get_stream_by_index(to_index))
+ 116 | 
+ 117 | 
+ 118 | @join_stream.register_fake
+ 119 | def _(
+ 120 |     from_index: int,
+ 121 |     to_index: int,
+ 122 | ) -> None:
+ 123 |     pass
+ 124 | 
+ 125 | 
+ 126 | has_side_effect(torch.ops.streams.join.default)
+ 127 | 
+ 128 | 
+ 129 | @custom_op("streams::record_event", mutates_args=())
+ 130 | def record_event(event_index: int, stream_index: int) -> None:
+ 131 |     event = _get_event_by_index(event_index)
+ 132 |     stream = _get_stream_by_index(stream_index)
+ 133 |     event.record(stream)
+ 134 | 
+ 135 | 
+ 136 | @record_event.register_fake
+ 137 | def _(
+ 138 |     event_index: int,
+ 139 |     stream_index: int,
+ 140 | ) -> None:
+
+=== CALLER CONTEXT: torch/_dynamo/variables/streams.py:126 (matches 'has_side_effect(') ===
+  96 |     from_index: int,  # kept to make stream transitions clearer
+  97 |     to_index: int,
+  98 | ) -> None:
+  99 |     torch.accelerator.set_stream(_get_stream_by_index(to_index))
+ 100 | 
+ 101 | 
+ 102 | @fork_stream.register_fake
+ 103 | def _(
+ 104 |     from_index: int,  # kept to make stream transitions clearer
+ 105 |     to_index: int,
+ 106 | ) -> None:
+ 107 |     pass
+ 108 | 
+ 109 | 
+ 110 | has_side_effect(torch.ops.streams.fork.default)
+ 111 | 
+ 112 | 
+ 113 | @custom_op("streams::join", mutates_args=())
+ 114 | def join_stream(from_index: int, to_index: int) -> None:
+ 115 |     torch.accelerator.set_stream(_get_stream_by_index(to_index))
+ 116 | 
+ 117 | 
+ 118 | @join_stream.register_fake
+ 119 | def _(
+ 120 |     from_index: int,
+ 121 |     to_index: int,
+ 122 | ) -> None:
+ 123 |     pass
+ 124 | 
+ 125 | 
+ 126 | has_side_effect(torch.ops.streams.join.default)
+ 127 | 
+ 128 | 
+ 129 | @custom_op("streams::record_event", mutates_args=())
+ 130 | def record_event(event_index: int, stream_index: int) -> None:
+ 131 |     event = _get_event_by_index(event_index)
+ 132 |     stream = _get_stream_by_index(stream_index)
+ 133 |     event.record(stream)
+ 134 | 
+ 135 | 
+ 136 | @record_event.register_fake
+ 137 | def _(
+ 138 |     event_index: int,
+ 139 |     stream_index: int,
+ 140 | ) -> None:
+ 141 |     pass
+ 142 | 
+ 143 | 
+ 144 | has_side_effect(torch.ops.streams.record_event.default)
+ 145 | 
+ 146 | 
+ 147 | @custom_op("streams::wait_event", mutates_args=())
+ 148 | def wait_event(event_index: int, stream_index: int) -> None:
+ 149 |     event = _get_event_by_index(event_index)
+ 150 |     stream = _get_stream_by_index(stream_index)
+ 151 |     event.wait(stream)
+ 152 | 
+ 153 | 
+ 154 | @wait_event.register_fake
+ 155 | def _(
+ 156 |     event_index: int,
+
+=== CALLER CONTEXT: torch/_dynamo/variables/streams.py:144 (matches 'has_side_effect(') ===
+ 114 | def join_stream(from_index: int, to_index: int) -> None:
+ 115 |     torch.accelerator.set_stream(_get_stream_by_index(to_index))
+ 116 | 
+ 117 | 
+ 118 | @join_stream.register_fake
+ 119 | def _(
+ 120 |     from_index: int,
+ 121 |     to_index: int,
+ 122 | ) -> None:
+ 123 |     pass
+ 124 | 
+ 125 | 
+ 126 | has_side_effect(torch.ops.streams.join.default)
+ 127 | 
+ 128 | 
+ 129 | @custom_op("streams::record_event", mutates_args=())
+ 130 | def record_event(event_index: int, stream_index: int) -> None:
+ 131 |     event = _get_event_by_index(event_index)
+ 132 |     stream = _get_stream_by_index(stream_index)
+ 133 |     event.record(stream)
+ 134 | 
+ 135 | 
+ 136 | @record_event.register_fake
+ 137 | def _(
+ 138 |     event_index: int,
+ 139 |     stream_index: int,
+ 140 | ) -> None:
+ 141 |     pass
+ 142 | 
+ 143 | 
+ 144 | has_side_effect(torch.ops.streams.record_event.default)
+ 145 | 
+ 146 | 
+ 147 | @custom_op("streams::wait_event", mutates_args=())
+ 148 | def wait_event(event_index: int, stream_index: int) -> None:
+ 149 |     event = _get_event_by_index(event_index)
+ 150 |     stream = _get_stream_by_index(stream_index)
+ 151 |     event.wait(stream)
+ 152 | 
+ 153 | 
+ 154 | @wait_event.register_fake
+ 155 | def _(
+ 156 |     event_index: int,
+ 157 |     stream_index: int,
+ 158 | ) -> None:
+ 159 |     pass
+ 160 | 
+ 161 | 
+ 162 | has_side_effect(torch.ops.streams.wait_event.default)
+ 163 | 
+ 164 | 
+ 165 | @custom_op("streams::synchronize_event", mutates_args=())
+ 166 | def synchronize_event(event_index: int) -> None:
+ 167 |     event = _get_event_by_index(event_index)
+ 168 |     event.synchronize()
+ 169 | 
+ 170 | 
+ 171 | @synchronize_event.register_fake
+ 172 | def _(event_index: int) -> None:
+ 173 |     pass
+ 174 | 

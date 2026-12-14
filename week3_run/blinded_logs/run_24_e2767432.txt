@@ -1,0 +1,15 @@
+RUN_ID: run_24_e2767432
+REPO: assimp/assimp#6955
+
+Analyzing changes — sending to gemini-3.5-flash-lite...
+Checking flagged files for unverified assumptions...
+
+Refactored geometry calculation functions to use std::sqrt, reorganized index validation and face processing logic in FindDegenerates, and added a corresponding unit test.
+
+🟡 code/PostProcessing/FindDegenerates.cpp
+   Restructuring the face processing loop alters control flow and vertex bounds checking for degenerate removal, which could cause out-of-bounds index access if indices are invalid.
+   ↳ "if (std::all_of(face.mIndices, face.mIndices + face.mNumIndices, vertex_in_range)) {"
+
+Low risk: code/Geometry/GeometryUtils.cpp, test/unit/utFindDegenerates.cpp
+
+1 file(s) worth a second look before you push.

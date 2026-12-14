@@ -1,0 +1,14 @@
+RUN_ID: run_34_503220e1
+REPO: strawberry-graphql/strawberry#4685
+
+Analyzing changes — sending to gemini-3.5-flash-lite...
+Checking flagged files for unverified assumptions...
+
+Ref-counts channels group subscriptions and serializes join/leave operations via an asyncio Lock to prevent sibling subscription dropouts.
+
+🟡 strawberry/channels/handlers/base.py
+   Concurrency lock and reference counting added around channel group membership.
+   ↳ "self._group_lock = asyncio.Lock()"
+   ⚠ Assumes: asyncio.Lock is not reentrant, which is assumed to be safe from deadlock given the current call stack. — verify before trusting this flag
+
+1 file(s) worth a second look before you push.

@@ -1,0 +1,14 @@
+RUN_ID: run_49_1e326300
+REPO: assimp/assimp#6955
+
+Analyzing changes — sending to gemini-3.5-flash-lite...
+Checking flagged files for unverified assumptions...
+
+Refactors geometry utility square root calculations to use std::sqrt, adjusts face validation and control flow in FindDegeneratesProcess, and adds a unit test assertion.
+
+🟡 code/PostProcessing/FindDegenerates.cpp
+   Reordering the range check condition to wrap the entire face loop changes control flow significantly for faces with out-of-bounds vertex indices, causing primitive type assignment to be skipped entirely.
+   ↳ "if (std::all_of(face.mIndices, face.mIndices + face.mNumIndices, vertex_in_range)) {"
+   ⚠ Assumes: std::all_of skips the loop entirely rather than modifying indices or handling out-of-bounds vertex indices in a way that previously allowed partial face processing — verify before trusting this flag
+
+1 file(s) worth a second look before you push.

@@ -1,0 +1,14 @@
+RUN_ID: run_60_664a2b4b
+REPO: pallets/werkzeug#3113
+
+Analyzing changes — sending to gemini-3.5-flash-lite...
+Checking flagged files for unverified assumptions...
+
+Adds character validation and security hardening to request host resolution and trusted host matching in Werkzeug's sans-io utilities.
+
+🟡 src/werkzeug/sansio/utils.py
+   Introduces strict regex character validation for HTTP Host headers and alters fallback behavior for Unix socket servers, which could reject valid non-standard host headers or break setups relying on previous fallback behavior.
+   ↳ "if _host_re.fullmatch(hostname) is None:"
+   ⚠ Assumes: _host_re regex pattern correctly identifies all valid RFC-compliant hostnames without rejecting valid non-standard configurations. — verify before trusting this flag
+
+1 file(s) worth a second look before you push.

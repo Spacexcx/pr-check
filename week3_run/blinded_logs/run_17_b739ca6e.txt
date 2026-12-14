@@ -1,0 +1,10 @@
+RUN_ID: run_17_b739ca6e
+REPO: godotengine/godot#102513
+
+Analyzing changes — sending to gemini-3.5-flash-lite...
+
+Added a startup fallback mechanism to scan the file system for resource UIDs if the UID cache is missing or invalid on startup.
+
+Low risk: core/io/resource_uid.cpp, editor/editor_file_system.cpp, main/main.cpp
+
+Nothing flagged. Looks clean.

@@ -1,0 +1,62 @@
+=== CALLER CONTEXT: bench/harness/runner.py:80 (matches 'parse_hunks(') ===
+  50 |     """Fetch and check out `head`, write the diff from the merge base; GitError if a commit is unavailable."""
+  51 |     for sha in (head, pr["base_sha"]):
+  52 |         if not checkout.ensure_commit(sha, pr["number"]):
+  53 |             raise GitError(f"commit {sha} is not available from the remote")
+  54 |     base = checkout.merge_base(pr["base_sha"], head)
+  55 |     checkout.checkout(head)
+  56 |     diff_path = config.scratch_dir / f"{pr['number']}-{head[:12]}.diff"
+  57 |     diff_path.parent.mkdir(parents=True, exist_ok=True)
+  58 |     diff_path.write_text(checkout.diff(base, head), encoding="utf-8")
+  59 |     return base, diff_path
+  60 | 
+  61 | 
+  62 | def unavailable(exc: GitError) -> dict:
+  63 |     return {"base_sha": None, "changed_lines": None, "verdict": "unavailable", "findings": [],
+  64 |             "wall_s": None, "error": str(exc), "raw": ""}
+  65 | 
+  66 | 
+  67 | def run_head(adapter: Adapter, checkout: RepoCheckout, pr: dict, head: str, config: RunConfig) -> dict:
+  68 |     """Review one head in a fresh sandbox: minimal env, fresh home, a repo with no refs."""
+  69 |     try:
+  70 |         base, diff_path = prepare(checkout, pr, head, config)
+  71 |         with sandbox(config.scratch_dir, config.npm_cache) as box:
+  72 |             checkout.isolated_copy(head, box.repo)
+  73 |             request = ReviewInput(box.repo, base, head, diff_path, None, config.timeout_s, box.env)
+  74 |             output, wall_s = safe_review(adapter, request)
+  75 |     except GitError as exc:
+  76 |         print(f"warning: PR {pr['number']} head {head[:12]} unavailable: {exc}", file=sys.stderr)
+  77 |         return unavailable(exc)
+  78 |     return {
+  79 |         "base_sha": base,
+  80 |         "changed_lines": changed_lines(parse_hunks(diff_path.read_text(encoding="utf-8"))),
+  81 |         "verdict": output.verdict,
+  82 |         "findings": [dataclasses.asdict(f) for f in output.findings],
+  83 |         "wall_s": wall_s,
+  84 |         "cost_usd": output.cost_usd,
+  85 |         "input_tokens": output.input_tokens,
+  86 |         "output_tokens": output.output_tokens,
+  87 |         "error": output.error,
+  88 |         "raw": output.raw,
+  89 |     }
+  90 | 
+  91 | 
+  92 | def write_record(path: Path, header: dict, result: dict) -> None:
+  93 |     path.parent.mkdir(parents=True, exist_ok=True)
+  94 |     raw = result.pop("raw", "")
+  95 |     path.with_suffix(".raw.txt").write_text(raw, encoding="utf-8")
+  96 |     path.write_text(json.dumps({**header, **result}, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+  97 | 
+  98 | 
+  99 | class RecordError(ValueError):
+ 100 |     pass
+ 101 | 
+ 102 | 
+ 103 | def read_record(path: Path) -> dict:
+ 104 |     try:
+ 105 |         record = json.loads(path.read_text(encoding="utf-8"))
+ 106 |     except (OSError, json.JSONDecodeError) as exc:
+ 107 |         raise RecordError(f"cannot read run record {path}: {exc}") from exc
+ 108 |     if record.get("schema") != RECORD_SCHEMA:
+ 109 |         raise RecordError(f"{path}: expected run record schema {RECORD_SCHEMA}")
+ 110 |     return record

@@ -1,0 +1,16 @@
+RUN_ID: run_08_bcf69e7b
+REPO: assimp/assimp#6955
+
+Analyzing changes — sending to gemini-3.5-flash-lite...
+Checking flagged files for unverified assumptions...
+
+Refactored FindDegenerates post-processing logic to wrap face checks inside std::all_of validity checks, optimized geometry calculations using std::sqrt, and added a corresponding unit test assertion.
+
+🟡 code/PostProcessing/FindDegenerates.cpp
+   Restructuring the face processing loop condition changes control flow around out-of-range vertex checks, altering how degenerate checks apply.
+   ↳ "if (std::all_of(face.mIndices, face.mIndices + face.mNumIndices, vertex_in_range)) {"
+   ⚠ Assumes: std::all_of evaluates the predicate for all elements regardless of range validity, or that vertex_in_range behaves correctly for out-of-range indices. — verify before trusting this flag
+
+Low risk: code/Geometry/GeometryUtils.cpp
+
+1 file(s) worth a second look before you push.

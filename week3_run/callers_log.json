@@ -1,0 +1,315 @@
+{
+  "godot_102513": {
+    "changed_functions": [
+      "get_id_path",
+      "ScannedDirectory",
+      "_scan_filesystem",
+      "setup2",
+      "setup_boot_logo",
+      "start"
+    ],
+    "hunks_without_func_header": 7,
+    "total_filtered_hits": 854,
+    "selected_hits": [
+      {
+        "file": "core/core_bind.cpp",
+        "line": 1364,
+        "symbol": "start"
+      },
+      {
+        "file": "core/core_bind.cpp",
+        "line": 1377,
+        "symbol": "start"
+      },
+      {
+        "file": "core/core_bind.h",
+        "line": 452,
+        "symbol": "start"
+      },
+      {
+        "file": "core/crypto/aes_context.cpp",
+        "line": 33,
+        "symbol": "start"
+      },
+      {
+        "file": "core/crypto/aes_context.h",
+        "line": 58,
+        "symbol": "start"
+      }
+    ],
+    "included_blocks": 5,
+    "truncated_by_50k_cap": 0,
+    "caller_chars": 12346,
+    "timeouts": [],
+    "empty_context": false,
+    "context_sha256": "4a023759ec563fce4aa17f93c3525d69d3ced013e33be9cafd57b1cab6102db4"
+  },
+  "driftbench_15": {
+    "changed_functions": [
+      "Adapter",
+      "build_parser",
+      "parse_hunks",
+      "track",
+      "test_hunks_paths_and_first_added_line"
+    ],
+    "hunks_without_func_header": 22,
+    "total_filtered_hits": 1,
+    "selected_hits": [
+      {
+        "file": "bench/harness/runner.py",
+        "line": 80,
+        "symbol": "parse_hunks"
+      }
+    ],
+    "included_blocks": 1,
+    "truncated_by_50k_cap": 0,
+    "caller_chars": 3196,
+    "timeouts": [],
+    "empty_context": false,
+    "context_sha256": "aabcb25fe73a95a3981796ed35fdec75b1dbcbce48bb756e58f0dfdbdd98749b"
+  },
+  "godot_119097": {
+    "changed_functions": [
+      "Joint3DGizmoPlugin",
+      "redraw",
+      "get_gizmo",
+      "get_state",
+      "set_node_a",
+      "set_node_b",
+      "_notification"
+    ],
+    "hunks_without_func_header": 2,
+    "total_filtered_hits": 3092,
+    "selected_hits": [
+      {
+        "file": "core/io/resource_format_binary.cpp",
+        "line": 1470,
+        "symbol": "get_state"
+      },
+      {
+        "file": "core/math/random_number_generator.h",
+        "line": 49,
+        "symbol": "get_state"
+      },
+      {
+        "file": "core/math/random_pcg.h",
+        "line": 72,
+        "symbol": "get_state"
+      },
+      {
+        "file": "core/object/class_db.cpp",
+        "line": 164,
+        "symbol": "_notification"
+      },
+      {
+        "file": "core/object/message_queue.cpp",
+        "line": 76,
+        "symbol": "_notification"
+      }
+    ],
+    "included_blocks": 5,
+    "truncated_by_50k_cap": 0,
+    "caller_chars": 13203,
+    "timeouts": [],
+    "empty_context": false,
+    "context_sha256": "f8940aa5262dedb8732efa068e8660115b3170a8ce330f37ab5b34a9ccc86da4"
+  },
+  "godot_123641": {
+    "changed_functions": [
+      "get_path_to",
+      "_duplicate_scripts",
+      "_duplicate_properties"
+    ],
+    "hunks_without_func_header": 2,
+    "total_filtered_hits": 153,
+    "selected_hits": [
+      {
+        "file": "CHANGELOG.md",
+        "line": 510,
+        "symbol": "get_path_to"
+      },
+      {
+        "file": "editor/animation/animation_player_editor_plugin.cpp",
+        "line": 476,
+        "symbol": "get_path_to"
+      },
+      {
+        "file": "editor/animation/animation_player_editor_plugin.cpp",
+        "line": 909,
+        "symbol": "get_path_to"
+      },
+      {
+        "file": "editor/animation/animation_track_editor.cpp",
+        "line": 100,
+        "symbol": "get_path_to"
+      },
+      {
+        "file": "editor/animation/animation_track_editor.cpp",
+        "line": 716,
+        "symbol": "get_path_to"
+      }
+    ],
+    "included_blocks": 5,
+    "truncated_by_50k_cap": 0,
+    "caller_chars": 18336,
+    "timeouts": [],
+    "empty_context": false,
+    "context_sha256": "2ca4f82a8dc803ba290b15e1716d9a10dd57c690eaf4879881b1a699df54abe4"
+  },
+  "pytorch_197776": {
+    "changed_functions": [
+      "CudaInterface",
+      "_current_cuda_device_source",
+      "has_side_effect",
+      "CUDAMemPoolVariable"
+    ],
+    "hunks_without_func_header": 3,
+    "total_filtered_hits": 31,
+    "selected_hits": [
+      {
+        "file": "torch/_dynamo/tensor_version_op.py",
+        "line": 57,
+        "symbol": "has_side_effect"
+      },
+      {
+        "file": "torch/_dynamo/variables/builder.py",
+        "line": 1627,
+        "symbol": "CUDAMemPoolVariable"
+      },
+      {
+        "file": "torch/_dynamo/variables/streams.py",
+        "line": 110,
+        "symbol": "has_side_effect"
+      },
+      {
+        "file": "torch/_dynamo/variables/streams.py",
+        "line": 126,
+        "symbol": "has_side_effect"
+      },
+      {
+        "file": "torch/_dynamo/variables/streams.py",
+        "line": 144,
+        "symbol": "has_side_effect"
+      }
+    ],
+    "included_blocks": 5,
+    "truncated_by_50k_cap": 0,
+    "caller_chars": 11334,
+    "timeouts": [],
+    "empty_context": false,
+    "context_sha256": "57bf4cbaf5872c4e3013cd2766832cf305d391383c0735c2dc41fd3d505ae538"
+  },
+  "flasher_1": {
+    "changed_functions": [
+      "FlashingEngineWorker"
+    ],
+    "hunks_without_func_header": 4,
+    "total_filtered_hits": 0,
+    "selected_hits": [],
+    "included_blocks": 0,
+    "truncated_by_50k_cap": 0,
+    "caller_chars": 0,
+    "timeouts": [],
+    "empty_context": true,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "strawberry_4685": {
+    "changed_functions": [
+      "ChannelsConsumer",
+      "test_listen_to_channel_group_twice"
+    ],
+    "hunks_without_func_header": 2,
+    "total_filtered_hits": 0,
+    "selected_hits": [],
+    "included_blocks": 0,
+    "truncated_by_50k_cap": 0,
+    "caller_chars": 0,
+    "timeouts": [],
+    "empty_context": true,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "conan_20415": {
+    "changed_functions": [
+      "cache_clean",
+      "test_cache_clean"
+    ],
+    "hunks_without_func_header": 6,
+    "total_filtered_hits": 0,
+    "selected_hits": [],
+    "included_blocks": 0,
+    "truncated_by_50k_cap": 0,
+    "caller_chars": 0,
+    "timeouts": [],
+    "empty_context": true,
+    "context_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "assimp_6955": {
+    "changed_functions": [
+      "distance3D",
+      "ExecuteOnMesh"
+    ],
+    "hunks_without_func_header": 2,
+    "total_filtered_hits": 2,
+    "selected_hits": [
+      {
+        "file": "code/Geometry/GeometryUtils.h",
+        "line": 62,
+        "symbol": "distance3D"
+      },
+      {
+        "file": "code/PostProcessing/FindDegenerates.h",
+        "line": 78,
+        "symbol": "ExecuteOnMesh"
+      }
+    ],
+    "included_blocks": 2,
+    "truncated_by_50k_cap": 0,
+    "caller_chars": 5711,
+    "timeouts": [],
+    "empty_context": false,
+    "context_sha256": "f35ceedc281477e626c41f651ceeb4039c222467ac898460cf0ef5f9547ab0ff"
+  },
+  "werkzeug_3113": {
+    "changed_functions": [
+      "get_host",
+      "get_current_url",
+      "_get_server",
+      "test_get_host"
+    ],
+    "hunks_without_func_header": 6,
+    "total_filtered_hits": 9,
+    "selected_hits": [
+      {
+        "file": "src/werkzeug/routing/map.py",
+        "line": 334,
+        "symbol": "get_host"
+      },
+      {
+        "file": "src/werkzeug/routing/map.py",
+        "line": 351,
+        "symbol": "get_host"
+      },
+      {
+        "file": "src/werkzeug/routing/map.py",
+        "line": 737,
+        "symbol": "get_host"
+      },
+      {
+        "file": "src/werkzeug/routing/map.py",
+        "line": 807,
+        "symbol": "get_host"
+      },
+      {
+        "file": "src/werkzeug/routing/map.py",
+        "line": 945,
+        "symbol": "get_host"
+      }
+    ],
+    "included_blocks": 5,
+    "truncated_by_50k_cap": 0,
+    "caller_chars": 13937,
+    "timeouts": [],
+    "empty_context": false,
+    "context_sha256": "8e98d5e378d9cff9761a1d8be4066672ba697dbf4a346a2bec1696e1525e2f3e"
+  }
+}

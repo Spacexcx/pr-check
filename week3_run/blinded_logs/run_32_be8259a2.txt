@@ -1,0 +1,10 @@
+RUN_ID: run_32_be8259a2
+REPO: godotengine/godot#123641
+
+Analyzing changes — sending to gemini-3.5-flash-lite...
+
+Added a specialized `get_path_to_descendant` helper method on Node and replaced uses of `get_path_to` within node duplication logic to safely handle descendant path resolution when child structures are modified.
+
+Low risk: scene/main/node.cpp, scene/main/node.h, doc/classes/Node.xml
+
+Nothing flagged. Looks clean.

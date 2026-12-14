@@ -1,0 +1,13 @@
+RUN_ID: run_46_0ceb3a29
+REPO: strawberry-graphql/strawberry#4685
+
+Analyzing changes — sending to gemini-3.5-flash-lite...
+Checking flagged files for unverified assumptions...
+
+Adds ref-counting and an asyncio lock to ChannelsConsumer group subscriptions to prevent sibling subscription dropouts and race conditions during concurrent group joins and leaves.
+
+🟡 strawberry/channels/handlers/base.py
+   Introduces a shared async lock and reference counting for channel groups to handle concurrent joins/leaves across async tasks, which modifies shared state access and synchronization.
+   ↳ "self._group_lock = asyncio.Lock()"
+
+1 file(s) worth a second look before you push.

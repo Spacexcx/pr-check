@@ -1,0 +1,10 @@
+RUN_ID: run_11_663e0ef5
+REPO: rigour-labs/driftbench#15
+
+Analyzing changes — sending to gemini-3.5-flash-lite...
+
+Adds Stage 5 (scoring runner records against human review points, including matching, line mapping, metrics calculation, and reporting cli), along with documentation updates and tests.
+
+Low risk: bench/score/cli.py, bench/score/linemap.py, bench/score/match.py, bench/score/metrics.py, bench/score/repo.py, bench/harness/diffstat.py, bench/adapters/baselines.py
+
+Nothing flagged. Looks clean.

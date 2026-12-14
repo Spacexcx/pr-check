@@ -1,0 +1,314 @@
+=== CALLER CONTEXT: CHANGELOG.md:510 (matches 'get_path_to(') ===
+ 480 | - Fix `ResourceLoader::load_threaded_get()` deadlocks ([GH-119757](https://github.com/godotengine/godot/pull/119757)).
+ 481 | - Fix `set_process_thread_group()` and transform notification of threaded-processing Node3Ds ([GH-116000](https://github.com/godotengine/godot/pull/116000)).
+ 482 | - Fix `String::split_` crash on empty string ([GH-117353](https://github.com/godotengine/godot/pull/117353)).
+ 483 | - Fix a potential crash in `Viewport` 3D physics picking ([GH-117776](https://github.com/godotengine/godot/pull/117776)).
+ 484 | - Fix a race in `ResourceLoader::load_threaded_request()` ([GH-118824](https://github.com/godotengine/godot/pull/118824)).
+ 485 | - Fix accessibility server init fallback ([GH-116960](https://github.com/godotengine/godot/pull/116960)).
+ 486 | - Fix ClassDB class list sorting regression ([GH-115923](https://github.com/godotengine/godot/pull/115923)).
+ 487 | - Fix editable children state when duplicating instantiated nodes ([GH-117041](https://github.com/godotengine/godot/pull/117041)).
+ 488 | - Fix erroneous use of atomic in the dirty flags of Node3D ([GH-116012](https://github.com/godotengine/godot/pull/116012)).
+ 489 | - Fix error in debugger while changing scene on button clicked with touchscreen ([GH-115377](https://github.com/godotengine/godot/pull/115377)).
+ 490 | - Fix hint string parsing for nested dictionaries ([GH-117529](https://github.com/godotengine/godot/pull/117529)).
+ 491 | - Fix multithreaded load status progress ([GH-116064](https://github.com/godotengine/godot/pull/116064)).
+ 492 | - Fix parameter precision for `ease`/`step_decimals` function ([GH-114558](https://github.com/godotengine/godot/pull/114558)).
+ 493 | - Fix race in `RefCounted::unreference()` ([GH-118678](https://github.com/godotengine/godot/pull/118678)).
+ 494 | - Fix ResourceLoader deadlocks ([GH-120077](https://github.com/godotengine/godot/pull/120077)).
+ 495 | - Fix Resources loaded using `ResourceLoader.load_threaded_get` are never unloaded ([GH-119394](https://github.com/godotengine/godot/pull/119394)).
+ 496 | - Fix the `NodePath` hash function to not yield the same value for similar paths ([GH-115473](https://github.com/godotengine/godot/pull/115473)).
+ 497 | - Fix thread safety of physics interpolation ([GH-116192](https://github.com/godotengine/godot/pull/116192)).
+ 498 | - Fix Viewport path update error when dock is reparented during tree ([GH-117217](https://github.com/godotengine/godot/pull/117217)).
+ 499 | - Fix ZIPPacker creating empty directory entries ([GH-120069](https://github.com/godotengine/godot/pull/120069)).
+ 500 | - Handle UID path in packs ([GH-117039](https://github.com/godotengine/godot/pull/117039)).
+ 501 | - Hook up `perfetto` script and frame profiling logic ([GH-118503](https://github.com/godotengine/godot/pull/118503)).
+ 502 | - Image: Support resizing all uncompressed formats ([GH-110254](https://github.com/godotengine/godot/pull/110254)).
+ 503 | - Improve `OS.is_process_running` error messages ([GH-117363](https://github.com/godotengine/godot/pull/117363)).
+ 504 | - Improve missing type error in ClassDB ([GH-118570](https://github.com/godotengine/godot/pull/118570)).
+ 505 | - Improve thread-safety of `Object` signals ([GH-117511](https://github.com/godotengine/godot/pull/117511)).
+ 506 | - Include some headers explicitly in some important spots, to estimate include costs better ([GH-116539](https://github.com/godotengine/godot/pull/116539)).
+ 507 | - Integrate `GDType` signal ownership into `Object`, exchanging use of `ClassDB` ([GH-117575](https://github.com/godotengine/godot/pull/117575)).
+ 508 | - LinuxBSD crash handler: Move addr2line finding to its own function ([GH-118642](https://github.com/godotengine/godot/pull/118642)).
+ 509 | - Make `memnew(RefCounted)` return `Ref`, to improve ownership safety ([GH-111965](https://github.com/godotengine/godot/pull/111965)).
+ 510 | - Make `Node.get_path_to()` error user-friendly when there is no common parent ([GH-118015](https://github.com/godotengine/godot/pull/118015)).
+ 511 | - Make JSON.stringify use compact representation for empty `Dictionary` ([GH-115883](https://github.com/godotengine/godot/pull/115883)).
+ 512 | - Make sure `ScriptLanguage` is initialized even after `init_languages` call ([GH-114131](https://github.com/godotengine/godot/pull/114131)).
+ 513 | - Mark property `script` as internal ([GH-94062](https://github.com/godotengine/godot/pull/94062)).
+ 514 | - Mark template function in math_funcs_binary constexpr ([GH-118027](https://github.com/godotengine/godot/pull/118027)).
+ 515 | - Move `RuntimeNodeSelect` to its own files ([GH-115551](https://github.com/godotengine/godot/pull/115551)).
+ 516 | - Move enum registration from `ClassDB` / `ClassInfo` to `GDType` ([GH-113586](https://github.com/godotengine/godot/pull/113586)).
+ 517 | - Move signal ownership from `ClassDB` to `GDType` ([GH-117474](https://github.com/godotengine/godot/pull/117474)).
+ 518 | - Only print to stdio before setup and during/after cleanup ([GH-117790](https://github.com/godotengine/godot/pull/117790)).
+ 519 | - PCKPacker: Add method to add files from buffer ([GH-108830](https://github.com/godotengine/godot/pull/108830)).
+ 520 | - Poison `CowData` pointer during destruction in sanitizer builds ([GH-106867](https://github.com/godotengine/godot/pull/106867)).
+ 521 | - Prevent unnecessary memory allocations when reading UID cache ([GH-115396](https://github.com/godotengine/godot/pull/115396)).
+ 522 | - Remove usability team from codeowners ([GH-116827](https://github.com/godotengine/godot/pull/116827)).
+ 523 | - Reset `vertex_2d` flag when starting a new surface in ImmediateMesh ([GH-115021](https://github.com/godotengine/godot/pull/115021)).
+ 524 | - RingBuffer: Fix `T read()` method reading empty buffer ([GH-117388](https://github.com/godotengine/godot/pull/117388)).
+ 525 | - RingBuffer: Fix overreading on methods that take an offset as an argument ([GH-117151](https://github.com/godotengine/godot/pull/117151)).
+ 526 | - RWLock: use C++17's `shared_mutex` instead of timed variant ([GH-117801](https://github.com/godotengine/godot/pull/117801)).
+ 527 | - Separate Property and Method Info from Object files ([GH-111262](https://github.com/godotengine/godot/pull/111262)).
+ 528 | - Skip UTF-8 BOM when loading TRES ([GH-119565](https://github.com/godotengine/godot/pull/119565)).
+ 529 | - String: Allow using Java style `%[arg$]` prefix in `sprintf` ([GH-116261](https://github.com/godotengine/godot/pull/116261)).
+ 530 | - Switch NoiseTexture2D/3D from using Threads to WorkerThreadPool ([GH-118372](https://github.com/godotengine/godot/pull/118372)).
+ 531 | - TextServer: Remove GDExtension build support ([GH-117056](https://github.com/godotengine/godot/pull/117056)).
+ 532 | - Tweak ObjectDB instance leak warning message to mention object count ([GH-116684](https://github.com/godotengine/godot/pull/116684)).
+ 533 | - Update `GDCLASS` / `GDSOFTCLASS` comments ([GH-119351](https://github.com/godotengine/godot/pull/119351)).
+ 534 | - Update various Unicode-related files to version 17.0.0 ([GH-115121](https://github.com/godotengine/godot/pull/115121)).
+ 535 | - Use `TRACY_ON_DEMAND` by default for Tracy integration ([GH-117583](https://github.com/godotengine/godot/pull/117583)).
+ 536 | - Wayland: Only report HDR request failed warning if HDR was actually requested ([GH-117530](https://github.com/godotengine/godot/pull/117530)).
+ 537 | - Zero out padding in `NodePath` serialization ([GH-116105](https://github.com/godotengine/godot/pull/116105)).
+ 538 | - ZIPPacker: Add support for Unix permissions and modification time ([GH-115946](https://github.com/godotengine/godot/pull/115946)).
+ 539 | 
+ 540 | #### Documentation
+
+=== CALLER CONTEXT: editor/animation/animation_player_editor_plugin.cpp:476 (matches 'get_path_to(') ===
+ 446 | 	if (updating) {
+ 447 | 		return;
+ 448 | 	}
+ 449 | 
+ 450 | #define ITEM_CHECK_DISABLED(m_item) tool_anim->get_popup()->set_item_disabled(tool_anim->get_popup()->get_item_index(m_item), true)
+ 451 | 	ITEM_CHECK_DISABLED(TOOL_RENAME_ANIM);
+ 452 | 	ITEM_CHECK_DISABLED(TOOL_DUPLICATE_ANIM);
+ 453 | 	ITEM_CHECK_DISABLED(TOOL_REMOVE_ANIM);
+ 454 | 
+ 455 | 	ITEM_CHECK_DISABLED(TOOL_EDIT_TRANSITIONS);
+ 456 | 	ITEM_CHECK_DISABLED(TOOL_EDIT_RESOURCE);
+ 457 | #undef ITEM_CHECK_DISABLED
+ 458 | 
+ 459 | 	// when selecting an animation, the idea is that the only interesting behavior
+ 460 | 	// ui-wise is that it should play/blend the next one if currently playing
+ 461 | 	String current = _get_current();
+ 462 | 
+ 463 | 	if (!current.is_empty()) {
+ 464 | 		player->set_assigned_animation(current);
+ 465 | 
+ 466 | 		Ref<Animation> anim = player->get_animation(current);
+ 467 | 		ERR_FAIL_COND(anim.is_null());
+ 468 | 		{
+ 469 | 			bool animation_is_readonly = EditorNode::get_singleton()->is_resource_read_only(anim);
+ 470 | 
+ 471 | 			track_editor->set_animation(anim, animation_is_readonly);
+ 472 | 			Node *root = player->get_node_or_null(player->get_root_node());
+ 473 | 
+ 474 | 			// Player shouldn't access parent if it's the scene root.
+ 475 | 			if (!root || (player == get_tree()->get_edited_scene_root() && player->get_root_node() == NodePath(".."))) {
+ 476 | 				NodePath cached_root_path = player->get_path_to(get_cached_root_node());
+ 477 | 				if (player->get_node_or_null(cached_root_path) != nullptr) {
+ 478 | 					player->set_root_node(cached_root_path);
+ 479 | 				} else {
+ 480 | 					player->set_root_node(NodePath("..")); // No other choice, preventing crash.
+ 481 | 				}
+ 482 | 			} else {
+ 483 | 				cached_root_node_id = root->get_instance_id(); // Caching as `track_editor` can lose track of player's root node.
+ 484 | 				track_editor->set_root(root);
+ 485 | 			}
+ 486 | 		}
+ 487 | 		frame->set_max((double)anim->get_length());
+ 488 | 		autoplay->set_pressed(current == player->get_autoplay());
+ 489 | 		player->stop();
+ 490 | 	} else {
+ 491 | 		track_editor->set_animation(Ref<Animation>(), true);
+ 492 | 		track_editor->set_root(nullptr);
+ 493 | 		autoplay->set_pressed(false);
+ 494 | 	}
+ 495 | 
+ 496 | 	AnimationPlayerEditor::get_singleton()->get_track_editor()->update_keying();
+ 497 | 	_animation_key_editor_seek(timeline_position);
+ 498 | 
+ 499 | 	emit_signal("animation_selected", current);
+ 500 | }
+ 501 | 
+ 502 | void AnimationPlayerEditor::_animation_new() {
+ 503 | 	int count = 1;
+ 504 | 	String base = "new_animation";
+ 505 | 	String current_library_name = "";
+ 506 | 	if (animation->has_selectable_items()) {
+
+=== CALLER CONTEXT: editor/animation/animation_player_editor_plugin.cpp:909 (matches 'get_path_to(') ===
+ 879 | 
+ 880 | 	updating_blends = true;
+ 881 | 	String to = selected->get_text(0);
+ 882 | 	float blend_time = selected->get_range(1);
+ 883 | 	float prev_blend_time = player->get_blend_time(current, to);
+ 884 | 
+ 885 | 	EditorUndoRedoManager *undo_redo = EditorUndoRedoManager::get_singleton();
+ 886 | 	undo_redo->create_action(TTR("Change Blend Time"));
+ 887 | 	undo_redo->add_do_method(player, "set_blend_time", current, to, blend_time);
+ 888 | 	undo_redo->add_undo_method(player, "set_blend_time", current, to, prev_blend_time);
+ 889 | 	undo_redo->add_do_method(this, "_animation_player_changed", player);
+ 890 | 	undo_redo->add_undo_method(this, "_animation_player_changed", player);
+ 891 | 	undo_redo->commit_action();
+ 892 | 	updating_blends = false;
+ 893 | }
+ 894 | 
+ 895 | void AnimationPlayerEditor::ensure_visibility() {
+ 896 | 	if (player) {
+ 897 | 		return; // another player is pinned, don't reset
+ 898 | 	}
+ 899 | 
+ 900 | 	_animation_edit();
+ 901 | }
+ 902 | 
+ 903 | Dictionary AnimationPlayerEditor::get_state() const {
+ 904 | 	Dictionary d;
+ 905 | 
+ 906 | 	if (!is_dummy) {
+ 907 | 		d["visible"] = is_visible_in_tree();
+ 908 | 		if (EditorNode::get_singleton()->get_edited_scene() && is_visible_in_tree() && player) {
+ 909 | 			d["player"] = EditorNode::get_singleton()->get_edited_scene()->get_path_to(player);
+ 910 | 			d["animation"] = player->get_assigned_animation();
+ 911 | 			d["track_editor_state"] = track_editor->get_state();
+ 912 | 		}
+ 913 | 	}
+ 914 | 
+ 915 | 	return d;
+ 916 | }
+ 917 | 
+ 918 | void AnimationPlayerEditor::set_state(const Dictionary &p_state) {
+ 919 | 	if (!p_state.has("visible") || !p_state["visible"]) {
+ 920 | 		return;
+ 921 | 	}
+ 922 | 	if (!EditorNode::get_singleton()->get_edited_scene()) {
+ 923 | 		return;
+ 924 | 	}
+ 925 | 
+ 926 | 	if (p_state.has("player")) {
+ 927 | 		Node *n = EditorNode::get_singleton()->get_edited_scene()->get_node(p_state["player"]);
+ 928 | 		if (Object::cast_to<AnimationPlayer>(n) && EditorNode::get_singleton()->get_editor_selection()->is_selected(n)) {
+ 929 | 			if (player) {
+ 930 | 				if (player->is_connected(SNAME("animation_list_changed"), callable_mp(this, &AnimationPlayerEditor::_animation_libraries_updated))) {
+ 931 | 					player->disconnect(SNAME("animation_list_changed"), callable_mp(this, &AnimationPlayerEditor::_animation_libraries_updated));
+ 932 | 				}
+ 933 | 				if (player->is_connected(SNAME("current_animation_changed"), callable_mp(this, &AnimationPlayerEditor::_current_animation_changed))) {
+ 934 | 					player->disconnect(SNAME("current_animation_changed"), callable_mp(this, &AnimationPlayerEditor::_current_animation_changed));
+ 935 | 				}
+ 936 | 			}
+ 937 | 			player = Object::cast_to<AnimationPlayer>(n);
+ 938 | 			if (player) {
+ 939 | 				if (!player->is_connected(SNAME("animation_list_changed"), callable_mp(this, &AnimationPlayerEditor::_animation_libraries_updated))) {
+
+=== CALLER CONTEXT: editor/animation/animation_track_editor.cpp:100 (matches 'get_path_to(') ===
+  70 | #include "scene/resources/audio/audio_stream.h"
+  71 | 
+  72 | constexpr double FPS_DECIMAL = 1.0;
+  73 | constexpr double SECOND_DECIMAL = 0.0001;
+  74 | 
+  75 | void AnimationTrackKeyEdit::_bind_methods() {
+  76 | 	ClassDB::bind_method(D_METHOD("_update_obj"), &AnimationTrackKeyEdit::_update_obj);
+  77 | 	ClassDB::bind_method(D_METHOD("_key_ofs_changed"), &AnimationTrackKeyEdit::_key_ofs_changed);
+  78 | 	ClassDB::bind_method(D_METHOD("_hide_script_from_inspector"), &AnimationTrackKeyEdit::_hide_script_from_inspector);
+  79 | 	ClassDB::bind_method(D_METHOD("_hide_metadata_from_inspector"), &AnimationTrackKeyEdit::_hide_metadata_from_inspector);
+  80 | 	ClassDB::bind_method(D_METHOD("get_root_path"), &AnimationTrackKeyEdit::get_root_path);
+  81 | 	ClassDB::bind_method(D_METHOD("_dont_undo_redo"), &AnimationTrackKeyEdit::_dont_undo_redo);
+  82 | 	ClassDB::bind_method(D_METHOD("_is_read_only"), &AnimationTrackKeyEdit::_is_read_only);
+  83 | }
+  84 | 
+  85 | void AnimationTrackKeyEdit::_fix_node_path(Variant &value) {
+  86 | 	NodePath np = value;
+  87 | 
+  88 | 	if (np == NodePath()) {
+  89 | 		return;
+  90 | 	}
+  91 | 
+  92 | 	Node *root = EditorNode::get_singleton()->get_tree()->get_root();
+  93 | 
+  94 | 	Node *np_node = root->get_node_or_null(np);
+  95 | 	ERR_FAIL_NULL(np_node);
+  96 | 
+  97 | 	Node *edited_node = root->get_node_or_null(base);
+  98 | 	ERR_FAIL_NULL(edited_node);
+  99 | 
+ 100 | 	value = edited_node->get_path_to(np_node);
+ 101 | }
+ 102 | 
+ 103 | void AnimationTrackKeyEdit::_update_obj(const Ref<Animation> &p_anim) {
+ 104 | 	if (setting || animation != p_anim) {
+ 105 | 		return;
+ 106 | 	}
+ 107 | 
+ 108 | 	notify_change();
+ 109 | }
+ 110 | 
+ 111 | void AnimationTrackKeyEdit::_key_ofs_changed(const Ref<Animation> &p_anim, float from, float to) {
+ 112 | 	if (animation != p_anim || from != key_ofs) {
+ 113 | 		return;
+ 114 | 	}
+ 115 | 
+ 116 | 	key_ofs = to;
+ 117 | 
+ 118 | 	if (setting) {
+ 119 | 		return;
+ 120 | 	}
+ 121 | 
+ 122 | 	notify_change();
+ 123 | }
+ 124 | 
+ 125 | bool AnimationTrackKeyEdit::_set(const StringName &p_name, const Variant &p_value) {
+ 126 | 	int key = animation->track_find_key(track, key_ofs, Animation::FIND_MODE_APPROX);
+ 127 | 	ERR_FAIL_COND_V(key == -1, false);
+ 128 | 
+ 129 | 	String name = p_name;
+ 130 | 	if (name == "easing") {
+
+=== CALLER CONTEXT: editor/animation/animation_track_editor.cpp:716 (matches 'get_path_to(') ===
+ 686 | void AnimationTrackKeyEdit::set_use_fps(bool p_enable) {
+ 687 | 	use_fps = p_enable;
+ 688 | 	notify_property_list_changed();
+ 689 | }
+ 690 | 
+ 691 | void AnimationMultiTrackKeyEdit::_bind_methods() {
+ 692 | 	ClassDB::bind_method(D_METHOD("_update_obj"), &AnimationMultiTrackKeyEdit::_update_obj);
+ 693 | 	ClassDB::bind_method(D_METHOD("_key_ofs_changed"), &AnimationMultiTrackKeyEdit::_key_ofs_changed);
+ 694 | 	ClassDB::bind_method(D_METHOD("_hide_script_from_inspector"), &AnimationMultiTrackKeyEdit::_hide_script_from_inspector);
+ 695 | 	ClassDB::bind_method(D_METHOD("_hide_metadata_from_inspector"), &AnimationMultiTrackKeyEdit::_hide_metadata_from_inspector);
+ 696 | 	ClassDB::bind_method(D_METHOD("get_root_path"), &AnimationMultiTrackKeyEdit::get_root_path);
+ 697 | 	ClassDB::bind_method(D_METHOD("_dont_undo_redo"), &AnimationMultiTrackKeyEdit::_dont_undo_redo);
+ 698 | 	ClassDB::bind_method(D_METHOD("_is_read_only"), &AnimationMultiTrackKeyEdit::_is_read_only);
+ 699 | }
+ 700 | 
+ 701 | void AnimationMultiTrackKeyEdit::_fix_node_path(Variant &value, NodePath &base) {
+ 702 | 	NodePath np = value;
+ 703 | 
+ 704 | 	if (np == NodePath()) {
+ 705 | 		return;
+ 706 | 	}
+ 707 | 
+ 708 | 	Node *root = EditorNode::get_singleton()->get_tree()->get_root();
+ 709 | 
+ 710 | 	Node *np_node = root->get_node_or_null(np);
+ 711 | 	ERR_FAIL_NULL(np_node);
+ 712 | 
+ 713 | 	Node *edited_node = root->get_node_or_null(base);
+ 714 | 	ERR_FAIL_NULL(edited_node);
+ 715 | 
+ 716 | 	value = edited_node->get_path_to(np_node);
+ 717 | }
+ 718 | 
+ 719 | void AnimationMultiTrackKeyEdit::_update_obj(const Ref<Animation> &p_anim) {
+ 720 | 	if (setting || animation != p_anim) {
+ 721 | 		return;
+ 722 | 	}
+ 723 | 
+ 724 | 	notify_change();
+ 725 | }
+ 726 | 
+ 727 | void AnimationMultiTrackKeyEdit::_key_ofs_changed(const Ref<Animation> &p_anim, float from, float to) {
+ 728 | 	if (animation != p_anim) {
+ 729 | 		return;
+ 730 | 	}
+ 731 | 
+ 732 | 	for (const KeyValue<int, List<float>> &E : key_ofs_map) {
+ 733 | 		int key = 0;
+ 734 | 		for (const float &key_ofs : E.value) {
+ 735 | 			if (from != key_ofs) {
+ 736 | 				key++;
+ 737 | 				continue;
+ 738 | 			}
+ 739 | 
+ 740 | 			int track = E.key;
+ 741 | 			key_ofs_map[track].get(key) = to;
+ 742 | 
+ 743 | 			if (setting) {
+ 744 | 				return;
+ 745 | 			}
+ 746 | 

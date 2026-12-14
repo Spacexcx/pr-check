@@ -1,0 +1,10 @@
+RUN_ID: run_01_17ee56f6
+REPO: rigour-labs/driftbench#15
+
+Analyzing changes — sending to gemini-3.5-flash-lite...
+
+Adds the score CLI stage and modules to evaluate benchmark run records against human review points, calculating catch rates, false blocks, and noise metrics.
+
+Low risk: bench/score/cli.py, bench/score/linemap.py, bench/score/match.py, bench/score/metrics.py, bench/score/repo.py
+
+Nothing flagged. Looks clean.

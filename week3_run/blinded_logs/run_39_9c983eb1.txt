@@ -1,0 +1,14 @@
+RUN_ID: run_39_9c983eb1
+REPO: assimp/assimp#6955
+
+Analyzing changes — sending to gemini-3.5-flash-lite...
+Checking flagged files for unverified assumptions...
+
+Refactors geometry utility square root calls, fixes mesh degenerate face processing loop conditions, and adds a corresponding unit test.
+
+🟡 code/PostProcessing/FindDegenerates.cpp
+   Restructuring the face processing loop condition changes control flow for index range checking, which may alter how degenerate faces are filtered or skipped.
+   ↳ "if (std::all_of(face.mIndices, face.mIndices + face.mNumIndices, vertex_in_range)) {"
+   ⚠ Assumes: std::all_of behaves in a specific way regarding short-circuit evaluation or exception safety that alters face filtering compared to the previous loop implementation. — verify before trusting this flag
+
+1 file(s) worth a second look before you push.

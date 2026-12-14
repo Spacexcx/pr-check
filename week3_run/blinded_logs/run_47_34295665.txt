@@ -1,0 +1,10 @@
+RUN_ID: run_47_34295665
+REPO: godotengine/godot#102513
+
+Analyzing changes — sending to gemini-3.5-flash-lite...
+
+Adds lazy UID cache scanning on startup when the UID cache is missing or invalid to prevent initialization errors.
+
+Low risk: core/io/resource_uid.cpp, editor/editor_file_system.cpp, main/main.cpp
+
+Nothing flagged. Looks clean.

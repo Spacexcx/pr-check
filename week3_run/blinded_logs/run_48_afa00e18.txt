@@ -1,0 +1,10 @@
+RUN_ID: run_48_afa00e18
+REPO: godotengine/godot#123641
+
+Analyzing changes — sending to gemini-3.5-flash-lite...
+
+Added Node::get_path_to_descendant() to optimize and fix child-duplication property fetching when using instantiation with modified structures.
+
+Low risk: scene/main/node.cpp, scene/main/node.h, doc/classes/Node.xml
+
+Nothing flagged. Looks clean.

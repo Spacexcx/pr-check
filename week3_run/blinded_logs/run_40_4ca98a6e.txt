@@ -1,0 +1,17 @@
+RUN_ID: run_40_4ca98a6e
+REPO: godotengine/godot#123641
+
+Analyzing changes — sending to gemini-3.5-flash-lite...
+gemini-3.5-flash-lite capacity busy (429), waiting 2s... (attempt 1/5)
+gemini-3.5-flash-lite capacity busy (429), waiting 4s... (attempt 2/5)
+gemini-3.5-flash-lite capacity busy (429), waiting 8s... (attempt 3/5)
+Checking flagged files for unverified assumptions...
+
+Added a new Node::get_path_to_descendant method to optimize node duplication behavior when dealing with instantiated scenes, replacing general path lookups.
+
+🟡 scene/main/node.cpp
+   The new helper function get_path_to_descendant contains a while loop traversing parent pointers without a loop detection guard or a safety limit, which could lead to an infinite loop if a cycle were somehow introduced in the node hierarchy.
+   ↳ "while (node) {"
+   ⚠ Assumes: An acyclic node hierarchy invariant is not guaranteed by the engine's node management architecture, making cycle introduction possible. — verify before trusting this flag
+
+1 file(s) worth a second look before you push.

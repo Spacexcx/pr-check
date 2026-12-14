@@ -1,0 +1,10 @@
+RUN_ID: run_51_a288b7f9
+REPO: godotengine/godot#123641
+
+Analyzing changes — sending to gemini-3.5-flash-lite...
+
+Adds a new helper function get_path_to_descendant to Node and uses it during node duplication to correctly reference descendants when duplicated with instantiation.
+
+Low risk: scene/main/node.cpp
+
+Nothing flagged. Looks clean.

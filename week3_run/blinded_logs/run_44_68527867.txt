@@ -1,0 +1,8 @@
+RUN_ID: run_44_68527867
+REPO: pallets/werkzeug#3113
+
+Analyzing changes — sending to gemini-3.5-flash-lite...
+
+The changes update host and port validation logic in Werkzeug request utilities, adding regex-based character validation and ignoring Unix sockets, along with associated test cases.
+
+Nothing flagged. Looks clean.

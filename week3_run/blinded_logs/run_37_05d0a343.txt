@@ -1,0 +1,10 @@
+RUN_ID: run_37_05d0a343
+REPO: godotengine/godot#119097
+
+Analyzing changes — sending to gemini-3.5-flash-lite...
+
+Optimized joint 3D gizmo updates by tracking body transform changes and only redrawing gizmos when connected body positions actually change.
+
+Low risk: editor/scene/3d/gizmos/physics/joint_3d_gizmo_plugin.cpp, editor/scene/3d/gizmos/physics/joint_3d_gizmo_plugin.h, editor/scene/3d/node_3d_editor_gizmos.cpp, editor/scene/3d/node_3d_editor_gizmos.h, scene/3d/physics/joints/joint_3d.cpp
+
+Nothing flagged. Looks clean.

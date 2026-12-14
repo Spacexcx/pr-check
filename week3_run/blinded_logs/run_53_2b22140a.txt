@@ -1,0 +1,13 @@
+RUN_ID: run_53_2b22140a
+REPO: conan-io/conan#20415
+
+Analyzing changes — sending to gemini-3.5-flash-lite...
+Checking flagged files for unverified assumptions...
+
+Refactors backup source cleaning logic in cache clean command to support cleaning all backup sources when no pattern or list is specified, alongside updating filtering logic in DownloadCache.
+
+🟡 conan/cli/commands/cache.py
+   Introduces custom handling and direct file removal when no pattern or list is provided for cache clean backup sources, bypassing standard cache management abstractions.
+   ↳ "clean_all_backup_sources = args.backup_sources and not args.pattern and not args.list"
+
+1 file(s) worth a second look before you push.

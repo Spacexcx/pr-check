@@ -1,0 +1,10 @@
+RUN_ID: run_54_12e8da32
+REPO: godotengine/godot#102513
+
+Analyzing changes — sending to gemini-3.5-flash-lite...
+
+Adds a startup mechanism to scan and populate the ResourceUID cache via EditorFileSystem if the cache file is missing or contains unrecognized UIDs.
+
+Low risk: core/io/resource_uid.cpp, editor/editor_file_system.cpp, main/main.cpp
+
+Nothing flagged. Looks clean.

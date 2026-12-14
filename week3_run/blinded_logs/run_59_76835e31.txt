@@ -1,0 +1,14 @@
+RUN_ID: run_59_76835e31
+REPO: strawberry-graphql/strawberry#4685
+
+Analyzing changes — sending to gemini-3.5-flash-lite...
+Checking flagged files for unverified assumptions...
+
+Ref-counts channels group membership and serializes concurrent joins and leaves using an asyncio Lock in ChannelsConsumer.
+
+🟡 strawberry/channels/handlers/base.py
+   Concurrency lock added to group join/leave operations on a shared consumer instance.
+   ↳ "self._group_lock = asyncio.Lock()"
+   ⚠ Assumes: asyncio.Lock is not reentrant, assuming that group join/leave operations do not attempt to acquire the lock recursively within the same task. — verify before trusting this flag
+
+1 file(s) worth a second look before you push.

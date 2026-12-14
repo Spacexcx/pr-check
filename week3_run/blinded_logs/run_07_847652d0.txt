@@ -1,0 +1,8 @@
+RUN_ID: run_07_847652d0
+REPO: pallets/werkzeug#3113
+
+Analyzing changes — sending to gemini-3.5-flash-lite...
+
+Added host character validation, handling of Unix socket server addresses, and optional trusted list arguments in Werkzeug's request host utilities.
+
+Nothing flagged. Looks clean.

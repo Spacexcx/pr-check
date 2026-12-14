@@ -1,0 +1,11 @@
+RUN_ID: run_13_6b1f3d83
+REPO: godotengine/godot#123641
+
+Analyzing changes — sending to gemini-3.5-flash-lite...
+gemini-3.5-flash-lite capacity busy (429), waiting 2s... (attempt 1/5)
+
+Added Node::get_path_to_descendant() to optimize and fix path finding when duplicating instantiated node structures with changed child layouts.
+
+Low risk: scene/main/node.cpp, scene/main/node.h, doc/classes/Node.xml
+
+Nothing flagged. Looks clean.
