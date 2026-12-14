@@ -18,7 +18,7 @@
 | `pytorch_197776` | `3S / 0N / 0C` | `0S / 0N / 3C` | 39,712 -> 51,046 (+11,334) | Retention failed (3/3 -> 0/3); all B runs printed `Low risk` and clean. |
 | `assimp_6955` | `3S / 0N / 0C` | `3S / 0N / 0C` | 28,731 -> 34,442 (+5,711) | False alarm retained in all runs (no suppression). |
 | `werkzeug_3113` | `0S / 1N / 2C` | `0S / 2N / 1C` | 64,075 -> 78,012 (+13,937) | Flagged near host regex call site at L49 (outside L6–L16 -> `New Flag`). |
-| `godot_123641` | `0S / 1N / 2C` | `0S / 0N / 3C` | 42,501 -> 60,837 (+18,336) | Baseline `A=0` Same Flag (`run_40` flagged loop at L2470 -> `New Flag`). |
+| `godot_123641` | `0S / 1N / 2C` | `0S / 0N / 3C` | 42,501 -> 60,837 (+18,336) | Pinned head `61faeb53` was already post-fix (`p_original->`); original bug absent from input (`run_40` flagged L2470 loop -> `New Flag`). |
 | `driftbench_15` | `0S / 0N / 3C` | `0S / 0N / 3C` | 116,934 -> 120,130 (+3,196) | Uninformative (`A=0`). |
 | `godot_119097` | `0S / 0N / 3C` | `0S / 0N / 3C` | 59,668 -> 72,871 (+13,203) | Uninformative (`A=0`). |
 | `godot_102513` | `0S / 0N / 3C` | `0S / 0N / 3C` | 40,840 -> 53,186 (+12,346) | Uninformative (`A=0`). |
