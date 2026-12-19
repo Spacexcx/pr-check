@@ -24,5 +24,6 @@ Logged on 2026-12-19. Success criteria were sealed prior to opening the PR (test
 
 ## Upcoming Scheduled Dates (Sealed)
 - **2027-01-02:** Earliest polite ping on `microsoft/apm#7182` if silent (14-day rule).
+- **2027-01-20:** Latest start date for drafting Week 5 recall set pre-registration.
 - **2027-01-31:** Latest freeze date for Week 5 known-defect recall set pre-registration (must be frozen before inspecting Week 2 60-day outcomes).
 - **2027-02-03:** Week 2 60-day line-change check.
