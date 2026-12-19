@@ -1,0 +1,28 @@
+﻿# Open-Source Contributions Log (Week 4 — Dec 2026)
+
+Logged on 2026-12-19. Success criteria were sealed prior to opening the PR (tests green before/after, mutation check caught disabled path, no production code modified; merge or maintainer response is not treated as the success criterion).
+
+## Target 1: `microsoft/apm#7182` (Part of `#3450`)
+- **PR URL:** https://github.com/microsoft/apm/pull/7182
+- **Opened:** 2026-12-19 (~13:11 UTC)
+- **Scope:** `tests/unit/commands/test_deps_cli_branch_coverage.py` (`TestShowScopeDeps.test_insecure_only_fallback_text`, L288–304) — added `capsys` assertions for rendered fallback text, removed placeholder comment, no production code modified.
+- **Verification:** `ruff check` passed; `pytest tests/unit/commands/test_deps_cli_branch_coverage.py` `27 passed`; mutation check (`return` at `# Fallback text table` in `src/apm_cli/commands/deps/cli.py`) failed the updated test; `pytest tests/unit/commands -n auto` `1390 passed` (`2` `--plugin` Click failures reproduced on unmodified `main`, `5` `test_lock_only_ref_display.py` failures occurred when the `1.0.0` update notice printed before JSON and did not re-occur on `main`).
+- **Ping Policy (sealed 2026-12-19):** No repeated pings. At most one polite reminder after **14 days** (`2027-01-02`) if there is no maintainer response.
+- **Maintainer Status Log:**
+  - `2026-12-19`: PR opened (awaiting review).
+
+## Dropped / Non-Selected Candidates (Week 4 Log)
+*Observation:* Open issues in active popular repositories are claimed or closed rapidly. Under the sealed Week 4 rule (max 3 fresh Python candidates for Target 2, deadline 2026-12-21), search stopped at 3 inspected candidates and Week 4 closed cleanly at 1 PR.
+
+- `mosaico-labs/mosaico#1505` — dropped (already assigned).
+- `repowise-dev/repowise#7503` — dropped (claimed in comments on 2026-12-17 before start).
+- `google/adk-python#3676` — dropped (closed and assigned on direct issue check).
+- `TheAlgorithms/Python#14045` — dropped (closed PR on direct issue check).
+- `converge-ai-labs/agent-foundation#2031` — skipped (cross-component RTL/localization proposal, not a small bug/test).
+- `shuxiachai/academic-commercialization-agent#1130` — skipped (Chinese punctuation/typography spacing).
+- `3441293738/creatorhub#58` — skipped (Chinese FAQ/troubleshooting notice).
+
+## Upcoming Scheduled Dates (Sealed)
+- **2027-01-02:** Earliest polite ping on `microsoft/apm#7182` if silent (14-day rule).
+- **2027-01-31:** Latest freeze date for Week 5 known-defect recall set pre-registration (must be frozen before inspecting Week 2 60-day outcomes).
+- **2027-02-03:** Week 2 60-day line-change check.
