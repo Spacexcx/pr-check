@@ -12,6 +12,7 @@ Logged on 2026-12-19. Success criteria were sealed prior to opening the PR (test
   - `2026-12-19`: PR opened; Copilot flagged URL substring check (CodeQL convention).
   - `2026-12-20`: Maintainer `danielmeppiel` approved #3450 scope and requested `urllib.parse` check on the 16-char truncated Origin cell.
   - `2026-12-22`: Pushed commit `723e203` (`18:59:29 UTC`) updating `test_insecure_only_fallback_text` with `urlparse` (`scheme == 'http'`, `hostname == 'bad.examp'`). Local checks: `27 passed in 1.22s`; URL-specific mutation (`wrong.examp`) failed with `AssertionError: assert 'wrong.examp' == 'bad.examp'`. Replied on review thread (left open for maintainer to resolve).
+  - `2026-12-24`: **Merged** into `microsoft:main` at `2026-12-24T07:41:29Z` (commit `fc2dd0e` via `#7790`, `122 of 127 checks passed`). Maintainer `danielmeppiel` resolved the review thread, added `Issue: Refs #3450` / `Human scope-approval comment` to the PR body for landing checks, re-triggered CI, and commented: "Merged, thank you Spacexcx, and congratulations on your first merged PR here. The insecure-only fallback message is now tested for its actual text, so a change to it cannot slip through unnoticed."
 
 ## Dropped / Non-Selected Candidates (Week 4 Log)
 *Observation:* Open issues in active popular repositories are claimed or closed rapidly. Under the sealed Week 4 rule (max 3 fresh Python candidates for Target 2, deadline 2026-12-21), search stopped at 3 inspected candidates and Week 4 closed cleanly at 1 PR.
