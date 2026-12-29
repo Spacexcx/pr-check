@@ -37,3 +37,8 @@ Logged on 2026-12-19. Success criteria were sealed prior to opening the PR (test
 - **Selection Rules:** Maintainer activity within 30 days, `CONTRIBUTING.md` & AI policy read/followed, locally hand-verified, zero `pr-check` advertising, pre-claim & open-PR check required, max 1 PR per repo (excluding `microsoft/apm`).
 - **Success Criterion (Sealed Pre-Search):** Locally reproduced bug or mutation-verified test (no production behavior change for test/doc PRs); merge or maintainer reply is not treated as the success criterion.
 - **Scope & Evidence Note:** A single merge (`microsoft/apm#7182`) is one instance, not evidence that a method works. Any README mention of contributions is deferred until after `2027-01-05` in a separate section starting with `"Independent of pr-check; not evidence about the tool."`
+
+### Window 2 Candidates Inspected (2026-12-29)
+1. `Lumen-Labs/brainapi2#223` (`566★`, pushed `2026-12-29`, `CONTRIBUTING.md` read, `Assignees: []`, `Comments: 0`, `Open PRs: []`) — **Dropped:** Manual TUI/Docker quickstart testing across WSL/Ubuntu/Apple Silicon, not a single-file `<30`-line Python code/test PR.
+2. `Dodaios/Dodaios#2738` (`524★`, pushed `2026-12-29`, `.github/CONTRIBUTING.md` read, `Assignees: []`, `Comments: 0`, `Open PRs: []`) — **Selected:** Direct unit tests for pure Python helpers `split_fork` and `clean_vendor_session` (`tests/unit/agent_chat/test_thread_sessions.py`), single file, `<30` lines diff, no production code change.
+3. `martian56/redcell#576` (`557★`, pushed `2026-12-29`, `CONTRIBUTING.md` read, `Assignees: []`, `Comments: 0`, `Open PRs: []`) — **Dropped:** Broad multi-module Kali/red-team test suite request (5 subsystems), exceeds single-file `<30`-line scope.
