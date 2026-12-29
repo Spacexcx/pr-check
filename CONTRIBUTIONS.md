@@ -43,13 +43,12 @@ Logged on 2026-12-19. Success criteria were sealed prior to opening the PR (test
 2. `Dodaios/Dodaios#2738` (`524★`, pushed `2026-12-29`, `.github/CONTRIBUTING.md` read, `Assignees: []`, `Comments: 0`, `Open PRs: []`) — **Selected:** Direct unit tests for pure Python helpers `split_fork` and `clean_vendor_session` (`tests/unit/agent_chat/test_thread_sessions.py`), single file, `<30` lines diff, no production code change.
 3. `martian56/redcell#576` (`557★`, pushed `2026-12-29`, `CONTRIBUTING.md` read, `Assignees: []`, `Comments: 0`, `Open PRs: []`) — **Dropped:** Broad multi-module Kali/red-team test suite request (5 subsystems), exceeds single-file `<30`-line scope.
 
-## Target 2: Dodaios/Dodaios#2789 (Fixes #2738)
+## Target 2: `Dodaios/Dodaios#2789` (Fixes `#2738`)
 - **PR URL:** https://github.com/Dodaios/Dodaios/pull/2789
-- **Opened:** $pr2789_at
-- **Claim Comment:** Posted 2026-12-29 (~18:17–18:18 UTC) prior to coding.
-- **Scope Check:** 	ests/unit/agent_chat/test_thread_sessions.py (	est_split_fork and 	est_clean_vendor_session) — 1 file changed, 17 insertions(+) (within <30-line rule; no production code modified; no pr-check mention; short AI-assistance note included).
-- **Verification:** 
-uff check passed; pytest tests/unit/agent_chat/test_thread_sessions.py -q -> 15 passed, 2 warnings in 10.03s. Mutation 1 (split_fork dropping or None) -> AssertionError: assert (None, '') == (None, None). Mutation 2 (clean_vendor_session bypassing _UUID_RUNNERS) -> Failed: DID NOT RAISE ValueError.
-- **Ping Policy:** At most one polite reminder after **14 days** (2027-01-12) if silent; will not delay the 2027-01-20 Week 5 draft start.
+- **Opened:** `2026-12-29T18:27:10Z`
+- **Claim Comment:** Posted `2026-12-29` (~`18:17–18:18 UTC`) prior to coding.
+- **Scope Check:** `tests/unit/agent_chat/test_thread_sessions.py` (`test_split_fork` and `test_clean_vendor_session`) — `1 file changed, 17 insertions(+)` (within `<30`-line rule; no production code modified; no `pr-check` mention; short AI-assistance note included).
+- **Verification:** `ruff check` passed; `pytest tests/unit/agent_chat/test_thread_sessions.py -q` -> `15 passed, 2 warnings in 10.03s`. Mutation 1 (`split_fork` dropping `or None`) -> `AssertionError: assert (None, '') == (None, None)`. Mutation 2 (`clean_vendor_session` bypassing `_UUID_RUNNERS`) -> `Failed: DID NOT RAISE ValueError`. Mutation 3 (`clean_vendor_session` removing `.strip()`) -> `ValueError: That is not a valid session id.` (`1 failed, 14 deselected in 1.54s`).
+- **Ping Policy:** At most one polite reminder after **14 days** (`2027-01-12`) if silent; will not delay the `2027-01-20` Week 5 draft start.
 - **Maintainer Status Log:**
-  - $pr2789_at: PR opened (awaiting review).
+  - `2026-12-29T18:27:10Z`: PR opened (awaiting review).
